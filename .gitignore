@@ -1,0 +1,8 @@
+node_modules/
+cdk.out/
+__pycache__/
+*.pyc
+.DS_Store
+.pytest_cache/
+
+spark-warehouse/

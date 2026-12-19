@@ -1,0 +1,3370 @@
+{
+  "job": "local",
+  "at": "20261213T113413Z",
+  "args": {
+    "JOB_NAME": "local",
+    "BUCKET": "local",
+    "GLUE_DB": "local",
+    "TABLE_BUCKET_ARN": "local",
+    "S3T_NAMESPACE": "local",
+    "REGION": "local",
+    "ROWS": "2000000",
+    "PARTITIONS": "8",
+    "CATALOG": "s3t",
+    "REPEAT": "3",
+    "INSPECT_FILES": "3",
+    "TABLES": "all",
+    "WAREHOUSE": "spark-warehouse",
+    "LOCAL": "true"
+  },
+  "results": {
+    "engine": "local:spark-parquet",
+    "rows": 2000000,
+    "partitions": 8,
+    "expected_key_ratio_pct": {
+      "product_id": 100,
+      "price": 100,
+      "weight_kg": 100,
+      "referrer_product_id": 30,
+      "ref_channel": 30,
+      "dwell_ms": 30,
+      "search_type": 20,
+      "view_source": 20,
+      "coupon": 10,
+      "device": 10,
+      "remove_reason": 10,
+      "store_id": 8,
+      "rating": 2,
+      "points": 2
+    },
+    "spark_version": "4.1.1",
+    "tables": {
+      "e1_string": {
+        "layout": "string",
+        "shred_prop": null,
+        "sorted_by_product_id": false,
+        "write_seconds": 9.3,
+        "files": 8,
+        "bytes": 69586196,
+        "properties": {
+          "spark.sql.variant.writeShredding.enabled(default)": "true",
+          "spark.sql.variant.inferShreddingSchema": "true"
+        },
+        "notes": [],
+        "parquet": {
+          "files_inspected": [
+            "file:///home/claude/cb11-iceberg-v3-variant-shredding/spark-warehouse/art11/e1_string/part-00000-adcd363a-8821-4d09-b2d0-4c2a369ceb3f-c000.snappy.parquet",
+            "file:///home/claude/cb11-iceberg-v3-variant-shredding/spark-warehouse/art11/e1_string/part-00001-adcd363a-8821-4d09-b2d0-4c2a369ceb3f-c000.snappy.parquet",
+            "file:///home/claude/cb11-iceberg-v3-variant-shredding/spark-warehouse/art11/e1_string/part-00002-adcd363a-8821-4d09-b2d0-4c2a369ceb3f-c000.snappy.parquet"
+          ],
+          "errors": [],
+          "shredded_fields": [],
+          "payload_bytes": 20152107,
+          "columns": {
+            "payload": {
+              "type": "binary",
+              "logical": "STRING",
+              "bytes": 20152107,
+              "values": 750000,
+              "nulls": 0,
+              "has_min_max": true,
+              "share_pct": 100.0
+            }
+          },
+          "other_columns_bytes": 5922034,
+          "schema": "message spark_schema {\n  required int64 event_id;\n  optional int96 event_ts;\n  optional binary event_type (STRING);\n  optional binary payload (STRING);\n}\n"
+        },
+        "typed_value_types": {},
+        "fqn": "local_e1_string"
+      },
+      "e1_struct": {
+        "layout": "struct",
+        "shred_prop": null,
+        "sorted_by_product_id": false,
+        "write_seconds": 14.1,
+        "files": 8,
+        "bytes": 37353572,
+        "properties": {
+          "spark.sql.variant.writeShredding.enabled(default)": "true",
+          "spark.sql.variant.inferShreddingSchema": "true"
+        },
+        "notes": [],
+        "parquet": {
+          "files_inspected": [
+            "file:///home/claude/cb11-iceberg-v3-variant-shredding/spark-warehouse/art11/e1_struct/part-00000-d5bae810-c96e-4135-8c5d-724081611d43-c000.snappy.parquet",
+            "file:///home/claude/cb11-iceberg-v3-variant-shredding/spark-warehouse/art11/e1_struct/part-00001-d5bae810-c96e-4135-8c5d-724081611d43-c000.snappy.parquet",
+            "file:///home/claude/cb11-iceberg-v3-variant-shredding/spark-warehouse/art11/e1_struct/part-00002-d5bae810-c96e-4135-8c5d-724081611d43-c000.snappy.parquet"
+          ],
+          "errors": [],
+          "shredded_fields": [],
+          "payload_bytes": 8045870,
+          "columns": {
+            "payload.coupon": {
+              "type": "binary",
+              "logical": "STRING",
+              "bytes": 142331,
+              "values": 750000,
+              "nulls": 674863,
+              "has_min_max": true,
+              "share_pct": 1.8
+            },
+            "payload.device.app_ver": {
+              "type": "int32",
+              "logical": "",
+              "bytes": 172109,
+              "values": 750000,
+              "nulls": 674863,
+              "has_min_max": true,
+              "share_pct": 2.1
+            },
+            "payload.device.os": {
+              "type": "binary",
+              "logical": "STRING",
+              "bytes": 143711,
+              "values": 750000,
+              "nulls": 674863,
+              "has_min_max": true,
+              "share_pct": 1.8
+            },
+            "payload.dwell_ms": {
+              "type": "int32",
+              "logical": "",
+              "bytes": 416472,
+              "values": 750000,
+              "nulls": 525125,
+              "has_min_max": true,
+              "share_pct": 5.2
+            },
+            "payload.points": {
+              "type": "int32",
+              "logical": "",
+              "bytes": 102458,
+              "values": 750000,
+              "nulls": 734983,
+              "has_min_max": true,
+              "share_pct": 1.3
+            },
+            "payload.price": {
+              "type": "double",
+              "logical": "",
+              "bytes": 952442,
+              "values": 750000,
+              "nulls": 0,
+              "has_min_max": true,
+              "share_pct": 11.8
+            },
+            "payload.product_id": {
+              "type": "int32",
+              "logical": "",
+              "bytes": 3000927,
+              "values": 750000,
+              "nulls": 0,
+              "has_min_max": true,
+              "share_pct": 37.3
+            },
+            "payload.rating": {
+              "type": "int32",
+              "logical": "",
+              "bytes": 48582,
+              "values": 750000,
+              "nulls": 734983,
+              "has_min_max": true,
+              "share_pct": 0.6
+            },
+            "payload.ref_channel": {
+              "type": "binary",
+              "logical": "STRING",
+              "bytes": 245394,
+              "values": 750000,
+              "nulls": 525125,
+              "has_min_max": true,
+              "share_pct": 3.0
+            },
+            "payload.referrer_product_id": {
+              "type": "int32",
+              "logical": "",
+              "bytes": 1088025,
+              "values": 750000,
+              "nulls": 525125,
+              "has_min_max": true,
+              "share_pct": 13.5
+            },
+            "payload.remove_reason": {
+              "type": "binary",
+              "logical": "STRING",
+              "bytes": 142016,
+              "values": 750000,
+              "nulls": 674941,
+              "has_min_max": true,
+              "share_pct": 1.8
+            },
+            "payload.search_type": {
+              "type": "binary",
+              "logical": "STRING",
+              "bytes": 208717,
+              "values": 750000,
+              "nulls": 599884,
+              "has_min_max": true,
+              "share_pct": 2.6
+            },
+            "payload.store_id": {
+              "type": "int32",
+              "logical": "",
+              "bytes": 322527,
+              "values": 750000,
+              "nulls": 690580,
+              "has_min_max": true,
+              "share_pct": 4.0
+            },
+            "payload.view_source": {
+              "type": "binary",
+              "logical": "STRING",
+              "bytes": 208349,
+              "values": 750000,
+              "nulls": 599624,
+              "has_min_max": true,
+              "share_pct": 2.6
+            },
+            "payload.weight_kg": {
+              "type": "double",
+              "logical": "",
+              "bytes": 851810,
+              "values": 750000,
+              "nulls": 0,
+              "has_min_max": true,
+              "share_pct": 10.6
+            }
+          },
+          "other_columns_bytes": 5922034,
+          "schema": "message spark_schema {\n  required int64 event_id;\n  optional int96 event_ts;\n  optional binary event_type (STRING);\n  optional group payload {\n    optional int32 product_id;\n    optional double price;\n    optional double weight_kg;\n    optional int32 referrer_product_id;\n    optional binary ref_channel (STRING);\n    optional int32 dwell_ms;\n    optional binary search_type (STRING);\n    optional binary view_source (STRING);\n    optional binary coupon (STRING);\n    optional group device {\n      optional int32 app_ver;\n      optional binary os (STRING);\n    }\n    optional binary remove_reason (STRING);\n    optional int32 store_id;\n    optional int32 rating;\n    optional int32 points;\n  }\n}\n"
+        },
+        "typed_value_types": {},
+        "fqn": "local_e1_struct"
+      },
+      "e1_variant": {
+        "layout": "variant",
+        "shred_prop": false,
+        "sorted_by_product_id": false,
+        "write_seconds": 8.0,
+        "files": 8,
+        "bytes": 53264802,
+        "properties": {
+          "spark.sql.variant.writeShredding.enabled(default)": "true",
+          "spark.sql.variant.inferShreddingSchema": "true"
+        },
+        "notes": [],
+        "parquet": {
+          "files_inspected": [
+            "file:///home/claude/cb11-iceberg-v3-variant-shredding/spark-warehouse/art11/e1_variant/part-00000-277e98ff-cb6f-472a-be46-76620e3c08c3-c000.snappy.parquet",
+            "file:///home/claude/cb11-iceberg-v3-variant-shredding/spark-warehouse/art11/e1_variant/part-00001-277e98ff-cb6f-472a-be46-76620e3c08c3-c000.snappy.parquet",
+            "file:///home/claude/cb11-iceberg-v3-variant-shredding/spark-warehouse/art11/e1_variant/part-00002-277e98ff-cb6f-472a-be46-76620e3c08c3-c000.snappy.parquet"
+          ],
+          "errors": [],
+          "shredded_fields": [],
+          "payload_bytes": 14034124,
+          "columns": {
+            "payload.metadata": {
+              "type": "binary",
+              "logical": "",
+              "bytes": 285356,
+              "values": 750000,
+              "nulls": 0,
+              "has_min_max": true,
+              "share_pct": 2.0
+            },
+            "payload.value": {
+              "type": "binary",
+              "logical": "",
+              "bytes": 13748768,
+              "values": 750000,
+              "nulls": 0,
+              "has_min_max": true,
+              "share_pct": 98.0
+            }
+          },
+          "other_columns_bytes": 5922034,
+          "schema": "message spark_schema {\n  required int64 event_id;\n  optional int96 event_ts;\n  optional binary event_type (STRING);\n  optional group payload (VARIANT(1)) {\n    required binary value;\n    required binary metadata;\n  }\n}\n"
+        },
+        "typed_value_types": {},
+        "fqn": "local_e1_variant"
+      },
+      "e1_variant_shred": {
+        "layout": "variant_shred",
+        "shred_prop": true,
+        "sorted_by_product_id": false,
+        "write_seconds": 11.5,
+        "files": 8,
+        "bytes": 34497096,
+        "properties": {
+          "spark.sql.variant.writeShredding.enabled(default)": "true",
+          "spark.sql.variant.inferShreddingSchema": "true"
+        },
+        "notes": [],
+        "parquet": {
+          "files_inspected": [
+            "file:///home/claude/cb11-iceberg-v3-variant-shredding/spark-warehouse/art11/e1_variant_shred/part-00000-0a0028bd-5c02-4a08-88b9-a310e6249c24-c000.snappy.parquet",
+            "file:///home/claude/cb11-iceberg-v3-variant-shredding/spark-warehouse/art11/e1_variant_shred/part-00001-0a0028bd-5c02-4a08-88b9-a310e6249c24-c000.snappy.parquet",
+            "file:///home/claude/cb11-iceberg-v3-variant-shredding/spark-warehouse/art11/e1_variant_shred/part-00002-0a0028bd-5c02-4a08-88b9-a310e6249c24-c000.snappy.parquet"
+          ],
+          "errors": [],
+          "shredded_fields": [
+            "coupon",
+            "device.app_ver",
+            "device.os",
+            "dwell_ms",
+            "price",
+            "product_id",
+            "ref_channel",
+            "referrer_product_id",
+            "search_type",
+            "view_source",
+            "weight_kg"
+          ],
+          "payload_bytes": 6787999,
+          "columns": {
+            "payload.metadata": {
+              "type": "binary",
+              "logical": "",
+              "bytes": 285383,
+              "values": 750000,
+              "nulls": 0,
+              "has_min_max": true,
+              "share_pct": 4.2
+            },
+            "payload.typed_value.coupon.typed_value": {
+              "type": "binary",
+              "logical": "STRING",
+              "bytes": 47728,
+              "values": 250000,
+              "nulls": 224879,
+              "has_min_max": true,
+              "share_pct": 0.7
+            },
+            "payload.typed_value.coupon.value": {
+              "type": "binary",
+              "logical": "",
+              "bytes": 455,
+              "values": 250000,
+              "nulls": 250000,
+              "has_min_max": false,
+              "share_pct": 0.0
+            },
+            "payload.typed_value.device.typed_value.app_ver.typed_value": {
+              "type": "int64",
+              "logical": "",
+              "bytes": 62017,
+              "values": 250000,
+              "nulls": 224879,
+              "has_min_max": true,
+              "share_pct": 0.9
+            },
+            "payload.typed_value.device.typed_value.app_ver.value": {
+              "type": "binary",
+              "logical": "",
+              "bytes": 45941,
+              "values": 250000,
+              "nulls": 250000,
+              "has_min_max": false,
+              "share_pct": 0.7
+            },
+            "payload.typed_value.device.typed_value.os.typed_value": {
+              "type": "binary",
+              "logical": "STRING",
+              "bytes": 52511,
+              "values": 250000,
+              "nulls": 224879,
+              "has_min_max": true,
+              "share_pct": 0.8
+            },
+            "payload.typed_value.device.typed_value.os.value": {
+              "type": "binary",
+              "logical": "",
+              "bytes": 45941,
+              "values": 250000,
+              "nulls": 250000,
+              "has_min_max": false,
+              "share_pct": 0.7
+            },
+            "payload.typed_value.device.value": {
+              "type": "binary",
+              "logical": "",
+              "bytes": 455,
+              "values": 250000,
+              "nulls": 250000,
+              "has_min_max": false,
+              "share_pct": 0.0
+            },
+            "payload.typed_value.dwell_ms.typed_value": {
+              "type": "int64",
+              "logical": "",
+              "bytes": 416481,
+              "values": 750000,
+              "nulls": 525125,
+              "has_min_max": true,
+              "share_pct": 6.1
+            },
+            "payload.typed_value.dwell_ms.value": {
+              "type": "binary",
+              "logical": "",
+              "bytes": 1365,
+              "values": 750000,
+              "nulls": 750000,
+              "has_min_max": false,
+              "share_pct": 0.0
+            },
+            "payload.typed_value.price.typed_value": {
+              "type": "int64",
+              "logical": "DECIMAL(18,1)",
+              "bytes": 952355,
+              "values": 750000,
+              "nulls": 0,
+              "has_min_max": true,
+              "share_pct": 14.0
+            },
+            "payload.typed_value.price.value": {
+              "type": "binary",
+              "logical": "",
+              "bytes": 1365,
+              "values": 750000,
+              "nulls": 750000,
+              "has_min_max": false,
+              "share_pct": 0.0
+            },
+            "payload.typed_value.product_id.typed_value": {
+              "type": "int64",
+              "logical": "",
+              "bytes": 1644918,
+              "values": 750000,
+              "nulls": 0,
+              "has_min_max": true,
+              "share_pct": 24.2
+            },
+            "payload.typed_value.product_id.value": {
+              "type": "binary",
+              "logical": "",
+              "bytes": 1365,
+              "values": 750000,
+              "nulls": 750000,
+              "has_min_max": false,
+              "share_pct": 0.0
+            },
+            "payload.typed_value.ref_channel.typed_value": {
+              "type": "binary",
+              "logical": "STRING",
+              "bytes": 245524,
+              "values": 750000,
+              "nulls": 525125,
+              "has_min_max": true,
+              "share_pct": 3.6
+            },
+            "payload.typed_value.ref_channel.value": {
+              "type": "binary",
+              "logical": "",
+              "bytes": 1365,
+              "values": 750000,
+              "nulls": 750000,
+              "has_min_max": false,
+              "share_pct": 0.0
+            },
+            "payload.typed_value.referrer_product_id.typed_value": {
+              "type": "int64",
+              "logical": "",
+              "bytes": 1079974,
+              "values": 750000,
+              "nulls": 525125,
+              "has_min_max": true,
+              "share_pct": 15.9
+            },
+            "payload.typed_value.referrer_product_id.value": {
+              "type": "binary",
+              "logical": "",
+              "bytes": 1365,
+              "values": 750000,
+              "nulls": 750000,
+              "has_min_max": false,
+              "share_pct": 0.0
+            },
+            "payload.typed_value.search_type.typed_value": {
+              "type": "binary",
+              "logical": "STRING",
+              "bytes": 208809,
+              "values": 750000,
+              "nulls": 599884,
+              "has_min_max": true,
+              "share_pct": 3.1
+            },
+            "payload.typed_value.search_type.value": {
+              "type": "binary",
+              "logical": "",
+              "bytes": 1365,
+              "values": 750000,
+              "nulls": 750000,
+              "has_min_max": false,
+              "share_pct": 0.0
+            },
+            "payload.typed_value.view_source.typed_value": {
+              "type": "binary",
+              "logical": "STRING",
+              "bytes": 208521,
+              "values": 750000,
+              "nulls": 599624,
+              "has_min_max": true,
+              "share_pct": 3.1
+            },
+            "payload.typed_value.view_source.value": {
+              "type": "binary",
+              "logical": "",
+              "bytes": 1365,
+              "values": 750000,
+              "nulls": 750000,
+              "has_min_max": false,
+              "share_pct": 0.0
+            },
+            "payload.typed_value.weight_kg.typed_value": {
+              "type": "int64",
+              "logical": "DECIMAL(18,1)",
+              "bytes": 851993,
+              "values": 750000,
+              "nulls": 0,
+              "has_min_max": true,
+              "share_pct": 12.6
+            },
+            "payload.typed_value.weight_kg.value": {
+              "type": "binary",
+              "logical": "",
+              "bytes": 1365,
+              "values": 750000,
+              "nulls": 750000,
+              "has_min_max": false,
+              "share_pct": 0.0
+            },
+            "payload.value": {
+              "type": "binary",
+              "logical": "",
+              "bytes": 628073,
+              "values": 750000,
+              "nulls": 550488,
+              "has_min_max": true,
+              "share_pct": 9.3
+            }
+          },
+          "other_columns_bytes": 5922034,
+          "schema": "message spark_schema {\n  required int64 event_id;\n  optional int96 event_ts;\n  optional binary event_type (STRING);\n  optional group payload (VARIANT(1)) {\n    required binary metadata;\n    optional binary value;\n    optional group typed_value {\n      required group dwell_ms {\n        optional binary value;\n        optional int64 typed_value;\n      }\n      required group price {\n        optional binary value;\n        optional int64 typed_value (DECIMAL(18,1));\n      }\n      required group product_id {\n        optional binary value;\n        optional int64 typed_value;\n      }\n      required group ref_channel {\n        optional binary value;\n        optional binary typed_value (STRING);\n      }\n      required group referrer_product_id {\n        optional binary value;\n        optional int64 typed_value;\n      }\n      required group search_type {\n        optional binary value;\n        optional binary typed_value (STRING);\n      }\n      required group view_source {\n        optional binary value;\n        optional binary typed_value (STRING);\n      }\n      required group weight_kg {\n        optional binary value;\n        optional int64 typed_value (DECIMAL(18,1));\n      }\n    }\n  }\n}\n"
+        },
+        "typed_value_types": {
+          "coupon": "binary STRING",
+          "device.app_ver": "int64",
+          "device.os": "binary STRING",
+          "dwell_ms": "int64",
+          "price": "int64 DECIMAL(18,1)",
+          "product_id": "int64",
+          "ref_channel": "binary STRING",
+          "referrer_product_id": "int64",
+          "search_type": "binary STRING",
+          "view_source": "binary STRING",
+          "weight_kg": "int64 DECIMAL(18,1)"
+        },
+        "fqn": "local_e1_variant_shred"
+      },
+      "e1_variant_default": {
+        "layout": "variant",
+        "shred_prop": null,
+        "sorted_by_product_id": false,
+        "write_seconds": 9.6,
+        "files": 8,
+        "bytes": 34497096,
+        "properties": {
+          "spark.sql.variant.writeShredding.enabled(default)": "true",
+          "spark.sql.variant.inferShreddingSchema": "true"
+        },
+        "notes": [],
+        "parquet": {
+          "files_inspected": [
+            "file:///home/claude/cb11-iceberg-v3-variant-shredding/spark-warehouse/art11/e1_variant_default/part-00000-5b05b063-45d8-4a45-9487-4e802714a9db-c000.snappy.parquet",
+            "file:///home/claude/cb11-iceberg-v3-variant-shredding/spark-warehouse/art11/e1_variant_default/part-00001-5b05b063-45d8-4a45-9487-4e802714a9db-c000.snappy.parquet",
+            "file:///home/claude/cb11-iceberg-v3-variant-shredding/spark-warehouse/art11/e1_variant_default/part-00002-5b05b063-45d8-4a45-9487-4e802714a9db-c000.snappy.parquet"
+          ],
+          "errors": [],
+          "shredded_fields": [
+            "coupon",
+            "device.app_ver",
+            "device.os",
+            "dwell_ms",
+            "price",
+            "product_id",
+            "ref_channel",
+            "referrer_product_id",
+            "search_type",
+            "view_source",
+            "weight_kg"
+          ],
+          "payload_bytes": 6787999,
+          "columns": {
+            "payload.metadata": {
+              "type": "binary",
+              "logical": "",
+              "bytes": 285383,
+              "values": 750000,
+              "nulls": 0,
+              "has_min_max": true,
+              "share_pct": 4.2
+            },
+            "payload.typed_value.coupon.typed_value": {
+              "type": "binary",
+              "logical": "STRING",
+              "bytes": 47728,
+              "values": 250000,
+              "nulls": 224879,
+              "has_min_max": true,
+              "share_pct": 0.7
+            },
+            "payload.typed_value.coupon.value": {
+              "type": "binary",
+              "logical": "",
+              "bytes": 455,
+              "values": 250000,
+              "nulls": 250000,
+              "has_min_max": false,
+              "share_pct": 0.0
+            },
+            "payload.typed_value.device.typed_value.app_ver.typed_value": {
+              "type": "int64",
+              "logical": "",
+              "bytes": 62017,
+              "values": 250000,
+              "nulls": 224879,
+              "has_min_max": true,
+              "share_pct": 0.9
+            },
+            "payload.typed_value.device.typed_value.app_ver.value": {
+              "type": "binary",
+              "logical": "",
+              "bytes": 45941,
+              "values": 250000,
+              "nulls": 250000,
+              "has_min_max": false,
+              "share_pct": 0.7
+            },
+            "payload.typed_value.device.typed_value.os.typed_value": {
+              "type": "binary",
+              "logical": "STRING",
+              "bytes": 52511,
+              "values": 250000,
+              "nulls": 224879,
+              "has_min_max": true,
+              "share_pct": 0.8
+            },
+            "payload.typed_value.device.typed_value.os.value": {
+              "type": "binary",
+              "logical": "",
+              "bytes": 45941,
+              "values": 250000,
+              "nulls": 250000,
+              "has_min_max": false,
+              "share_pct": 0.7
+            },
+            "payload.typed_value.device.value": {
+              "type": "binary",
+              "logical": "",
+              "bytes": 455,
+              "values": 250000,
+              "nulls": 250000,
+              "has_min_max": false,
+              "share_pct": 0.0
+            },
+            "payload.typed_value.dwell_ms.typed_value": {
+              "type": "int64",
+              "logical": "",
+              "bytes": 416481,
+              "values": 750000,
+              "nulls": 525125,
+              "has_min_max": true,
+              "share_pct": 6.1
+            },
+            "payload.typed_value.dwell_ms.value": {
+              "type": "binary",
+              "logical": "",
+              "bytes": 1365,
+              "values": 750000,
+              "nulls": 750000,
+              "has_min_max": false,
+              "share_pct": 0.0
+            },
+            "payload.typed_value.price.typed_value": {
+              "type": "int64",
+              "logical": "DECIMAL(18,1)",
+              "bytes": 952355,
+              "values": 750000,
+              "nulls": 0,
+              "has_min_max": true,
+              "share_pct": 14.0
+            },
+            "payload.typed_value.price.value": {
+              "type": "binary",
+              "logical": "",
+              "bytes": 1365,
+              "values": 750000,
+              "nulls": 750000,
+              "has_min_max": false,
+              "share_pct": 0.0
+            },
+            "payload.typed_value.product_id.typed_value": {
+              "type": "int64",
+              "logical": "",
+              "bytes": 1644918,
+              "values": 750000,
+              "nulls": 0,
+              "has_min_max": true,
+              "share_pct": 24.2
+            },
+            "payload.typed_value.product_id.value": {
+              "type": "binary",
+              "logical": "",
+              "bytes": 1365,
+              "values": 750000,
+              "nulls": 750000,
+              "has_min_max": false,
+              "share_pct": 0.0
+            },
+            "payload.typed_value.ref_channel.typed_value": {
+              "type": "binary",
+              "logical": "STRING",
+              "bytes": 245524,
+              "values": 750000,
+              "nulls": 525125,
+              "has_min_max": true,
+              "share_pct": 3.6
+            },
+            "payload.typed_value.ref_channel.value": {
+              "type": "binary",
+              "logical": "",
+              "bytes": 1365,
+              "values": 750000,
+              "nulls": 750000,
+              "has_min_max": false,
+              "share_pct": 0.0
+            },
+            "payload.typed_value.referrer_product_id.typed_value": {
+              "type": "int64",
+              "logical": "",
+              "bytes": 1079974,
+              "values": 750000,
+              "nulls": 525125,
+              "has_min_max": true,
+              "share_pct": 15.9
+            },
+            "payload.typed_value.referrer_product_id.value": {
+              "type": "binary",
+              "logical": "",
+              "bytes": 1365,
+              "values": 750000,
+              "nulls": 750000,
+              "has_min_max": false,
+              "share_pct": 0.0
+            },
+            "payload.typed_value.search_type.typed_value": {
+              "type": "binary",
+              "logical": "STRING",
+              "bytes": 208809,
+              "values": 750000,
+              "nulls": 599884,
+              "has_min_max": true,
+              "share_pct": 3.1
+            },
+            "payload.typed_value.search_type.value": {
+              "type": "binary",
+              "logical": "",
+              "bytes": 1365,
+              "values": 750000,
+              "nulls": 750000,
+              "has_min_max": false,
+              "share_pct": 0.0
+            },
+            "payload.typed_value.view_source.typed_value": {
+              "type": "binary",
+              "logical": "STRING",
+              "bytes": 208521,
+              "values": 750000,
+              "nulls": 599624,
+              "has_min_max": true,
+              "share_pct": 3.1
+            },
+            "payload.typed_value.view_source.value": {
+              "type": "binary",
+              "logical": "",
+              "bytes": 1365,
+              "values": 750000,
+              "nulls": 750000,
+              "has_min_max": false,
+              "share_pct": 0.0
+            },
+            "payload.typed_value.weight_kg.typed_value": {
+              "type": "int64",
+              "logical": "DECIMAL(18,1)",
+              "bytes": 851993,
+              "values": 750000,
+              "nulls": 0,
+              "has_min_max": true,
+              "share_pct": 12.6
+            },
+            "payload.typed_value.weight_kg.value": {
+              "type": "binary",
+              "logical": "",
+              "bytes": 1365,
+              "values": 750000,
+              "nulls": 750000,
+              "has_min_max": false,
+              "share_pct": 0.0
+            },
+            "payload.value": {
+              "type": "binary",
+              "logical": "",
+              "bytes": 628073,
+              "values": 750000,
+              "nulls": 550488,
+              "has_min_max": true,
+              "share_pct": 9.3
+            }
+          },
+          "other_columns_bytes": 5922034,
+          "schema": "message spark_schema {\n  required int64 event_id;\n  optional int96 event_ts;\n  optional binary event_type (STRING);\n  optional group payload (VARIANT(1)) {\n    required binary metadata;\n    optional binary value;\n    optional group typed_value {\n      required group dwell_ms {\n        optional binary value;\n        optional int64 typed_value;\n      }\n      required group price {\n        optional binary value;\n        optional int64 typed_value (DECIMAL(18,1));\n      }\n      required group product_id {\n        optional binary value;\n        optional int64 typed_value;\n      }\n      required group ref_channel {\n        optional binary value;\n        optional binary typed_value (STRING);\n      }\n      required group referrer_product_id {\n        optional binary value;\n        optional int64 typed_value;\n      }\n      required group search_type {\n        optional binary value;\n        optional binary typed_value (STRING);\n      }\n      required group view_source {\n        optional binary value;\n        optional binary typed_value (STRING);\n      }\n      required group weight_kg {\n        optional binary value;\n        optional int64 typed_value (DECIMAL(18,1));\n      }\n    }\n  }\n}\n"
+        },
+        "typed_value_types": {
+          "coupon": "binary STRING",
+          "device.app_ver": "int64",
+          "device.os": "binary STRING",
+          "dwell_ms": "int64",
+          "price": "int64 DECIMAL(18,1)",
+          "product_id": "int64",
+          "ref_channel": "binary STRING",
+          "referrer_product_id": "int64",
+          "search_type": "binary STRING",
+          "view_source": "binary STRING",
+          "weight_kg": "int64 DECIMAL(18,1)"
+        },
+        "fqn": "local_e1_variant_default"
+      },
+      "e1_variant_sorted": {
+        "layout": "variant_shred",
+        "shred_prop": true,
+        "sorted_by_product_id": true,
+        "write_seconds": 22.0,
+        "files": 8,
+        "bytes": 42062415,
+        "properties": {
+          "spark.sql.variant.writeShredding.enabled(default)": "true",
+          "spark.sql.variant.inferShreddingSchema": "true"
+        },
+        "notes": [],
+        "parquet": {
+          "files_inspected": [
+            "file:///home/claude/cb11-iceberg-v3-variant-shredding/spark-warehouse/art11/e1_variant_sorted/part-00000-9c2a6321-1f21-4135-8360-f223b7ce83d0-c000.snappy.parquet",
+            "file:///home/claude/cb11-iceberg-v3-variant-shredding/spark-warehouse/art11/e1_variant_sorted/part-00001-9c2a6321-1f21-4135-8360-f223b7ce83d0-c000.snappy.parquet",
+            "file:///home/claude/cb11-iceberg-v3-variant-shredding/spark-warehouse/art11/e1_variant_sorted/part-00002-9c2a6321-1f21-4135-8360-f223b7ce83d0-c000.snappy.parquet"
+          ],
+          "errors": [],
+          "shredded_fields": [
+            "coupon",
+            "device.app_ver",
+            "device.os",
+            "dwell_ms",
+            "price",
+            "product_id",
+            "ref_channel",
+            "referrer_product_id",
+            "remove_reason",
+            "search_type",
+            "view_source",
+            "weight_kg"
+          ],
+          "payload_bytes": 5335192,
+          "columns": {
+            "payload.metadata": {
+              "type": "binary",
+              "logical": "",
+              "bytes": 281945,
+              "values": 741066,
+              "nulls": 0,
+              "has_min_max": true,
+              "share_pct": 5.3
+            },
+            "payload.typed_value.coupon.typed_value": {
+              "type": "binary",
+              "logical": "STRING",
+              "bytes": 94486,
+              "values": 497906,
+              "nulls": 448101,
+              "has_min_max": true,
+              "share_pct": 1.8
+            },
+            "payload.typed_value.coupon.value": {
+              "type": "binary",
+              "logical": "",
+              "bytes": 908,
+              "values": 497906,
+              "nulls": 497906,
+              "has_min_max": false,
+              "share_pct": 0.0
+            },
+            "payload.typed_value.device.typed_value.app_ver.typed_value": {
+              "type": "int64",
+              "logical": "",
+              "bytes": 122952,
+              "values": 497906,
+              "nulls": 448101,
+              "has_min_max": true,
+              "share_pct": 2.3
+            },
+            "payload.typed_value.device.typed_value.app_ver.value": {
+              "type": "binary",
+              "logical": "",
+              "bytes": 90959,
+              "values": 497906,
+              "nulls": 497906,
+              "has_min_max": false,
+              "share_pct": 1.7
+            },
+            "payload.typed_value.device.typed_value.os.typed_value": {
+              "type": "binary",
+              "logical": "STRING",
+              "bytes": 104105,
+              "values": 497906,
+              "nulls": 448101,
+              "has_min_max": true,
+              "share_pct": 2.0
+            },
+            "payload.typed_value.device.typed_value.os.value": {
+              "type": "binary",
+              "logical": "",
+              "bytes": 90959,
+              "values": 497906,
+              "nulls": 497906,
+              "has_min_max": false,
+              "share_pct": 1.7
+            },
+            "payload.typed_value.device.value": {
+              "type": "binary",
+              "logical": "",
+              "bytes": 908,
+              "values": 497906,
+              "nulls": 497906,
+              "has_min_max": false,
+              "share_pct": 0.0
+            },
+            "payload.typed_value.dwell_ms.typed_value": {
+              "type": "int64",
+              "logical": "",
+              "bytes": 411022,
+              "values": 741066,
+              "nulls": 518789,
+              "has_min_max": true,
+              "share_pct": 7.7
+            },
+            "payload.typed_value.dwell_ms.value": {
+              "type": "binary",
+              "logical": "",
+              "bytes": 1361,
+              "values": 741066,
+              "nulls": 741066,
+              "has_min_max": false,
+              "share_pct": 0.0
+            },
+            "payload.typed_value.price.typed_value": {
+              "type": "int64",
+              "logical": "DECIMAL(18,1)",
+              "bytes": 941174,
+              "values": 741066,
+              "nulls": 0,
+              "has_min_max": true,
+              "share_pct": 17.6
+            },
+            "payload.typed_value.price.value": {
+              "type": "binary",
+              "logical": "",
+              "bytes": 1361,
+              "values": 741066,
+              "nulls": 741066,
+              "has_min_max": false,
+              "share_pct": 0.0
+            },
+            "payload.typed_value.product_id.typed_value": {
+              "type": "int64",
+              "logical": "",
+              "bytes": 60522,
+              "values": 741066,
+              "nulls": 0,
+              "has_min_max": true,
+              "share_pct": 1.1
+            },
+            "payload.typed_value.product_id.value": {
+              "type": "binary",
+              "logical": "",
+              "bytes": 1361,
+              "values": 741066,
+              "nulls": 741066,
+              "has_min_max": false,
+              "share_pct": 0.0
+            },
+            "payload.typed_value.ref_channel.typed_value": {
+              "type": "binary",
+              "logical": "STRING",
+              "bytes": 241909,
+              "values": 741066,
+              "nulls": 518789,
+              "has_min_max": true,
+              "share_pct": 4.5
+            },
+            "payload.typed_value.ref_channel.value": {
+              "type": "binary",
+              "logical": "",
+              "bytes": 1361,
+              "values": 741066,
+              "nulls": 741066,
+              "has_min_max": false,
+              "share_pct": 0.0
+            },
+            "payload.typed_value.referrer_product_id.typed_value": {
+              "type": "int64",
+              "logical": "",
+              "bytes": 1063683,
+              "values": 741066,
+              "nulls": 518789,
+              "has_min_max": true,
+              "share_pct": 19.9
+            },
+            "payload.typed_value.referrer_product_id.value": {
+              "type": "binary",
+              "logical": "",
+              "bytes": 1361,
+              "values": 741066,
+              "nulls": 741066,
+              "has_min_max": false,
+              "share_pct": 0.0
+            },
+            "payload.typed_value.remove_reason.typed_value": {
+              "type": "binary",
+              "logical": "STRING",
+              "bytes": 92929,
+              "values": 490255,
+              "nulls": 441198,
+              "has_min_max": true,
+              "share_pct": 1.7
+            },
+            "payload.typed_value.remove_reason.value": {
+              "type": "binary",
+              "logical": "",
+              "bytes": 906,
+              "values": 490255,
+              "nulls": 490255,
+              "has_min_max": false,
+              "share_pct": 0.0
+            },
+            "payload.typed_value.search_type.typed_value": {
+              "type": "binary",
+              "logical": "STRING",
+              "bytes": 204246,
+              "values": 741066,
+              "nulls": 592734,
+              "has_min_max": true,
+              "share_pct": 3.8
+            },
+            "payload.typed_value.search_type.value": {
+              "type": "binary",
+              "logical": "",
+              "bytes": 1361,
+              "values": 741066,
+              "nulls": 741066,
+              "has_min_max": false,
+              "share_pct": 0.0
+            },
+            "payload.typed_value.view_source.typed_value": {
+              "type": "binary",
+              "logical": "STRING",
+              "bytes": 205974,
+              "values": 741066,
+              "nulls": 592546,
+              "has_min_max": true,
+              "share_pct": 3.9
+            },
+            "payload.typed_value.view_source.value": {
+              "type": "binary",
+              "logical": "",
+              "bytes": 1361,
+              "values": 741066,
+              "nulls": 741066,
+              "has_min_max": false,
+              "share_pct": 0.0
+            },
+            "payload.typed_value.weight_kg.typed_value": {
+              "type": "int64",
+              "logical": "DECIMAL(18,1)",
+              "bytes": 841807,
+              "values": 741066,
+              "nulls": 0,
+              "has_min_max": true,
+              "share_pct": 15.8
+            },
+            "payload.typed_value.weight_kg.value": {
+              "type": "binary",
+              "logical": "",
+              "bytes": 1361,
+              "values": 741066,
+              "nulls": 741066,
+              "has_min_max": false,
+              "share_pct": 0.0
+            },
+            "payload.value": {
+              "type": "binary",
+              "logical": "",
+              "bytes": 472910,
+              "values": 741066,
+              "nulls": 617991,
+              "has_min_max": true,
+              "share_pct": 8.9
+            }
+          },
+          "other_columns_bytes": 10156964,
+          "schema": "message spark_schema {\n  required int64 event_id;\n  optional int96 event_ts;\n  optional binary event_type (STRING);\n  optional group payload (VARIANT(1)) {\n    required binary metadata;\n    optional binary value;\n    optional group typed_value {\n      required group coupon {\n        optional binary value;\n        optional binary typed_value (STRING);\n      }\n      required group device {\n        optional binary value;\n        optional group typed_value {\n          required group app_ver {\n            optional binary value;\n            optional int64 typed_value;\n          }\n          required group os {\n            optional binary value;\n            optional binary typed_value (STRING);\n          }\n        }\n      }\n      required group dwell_ms {\n        optional binary value;\n        optional int64 typed_value;\n      }\n      required group price {\n        optional binary value;\n        optional int64 typed_value (DECIMAL(18,1));\n      }\n      required group product_id {\n        optional binary value;\n        optional int64 typed_value;\n      }\n      required group ref_channel {\n        optional binary value;\n        optional binary typed_value (STRING);\n      }\n      required group referrer_product_id {\n        optional binary value;\n        optional int64 typed_value;\n      }\n      required group remove_reason {\n        optional binary value;\n        optional binary typed_value (STRING);\n      }\n      required group search_type {\n        optional binary value;\n        optional binary typed_value (STRING);\n      }\n      required group view_source {\n        optional binary value;\n        optional binary typed_value (STRING);\n      }\n      required group weight_kg {\n        optional binary value;\n        optional int64 typed_value (DECIMAL(18,1));\n      }\n    }\n  }\n}\n"
+        },
+        "typed_value_types": {
+          "coupon": "binary STRING",
+          "device.app_ver": "int64",
+          "device.os": "binary STRING",
+          "dwell_ms": "int64",
+          "price": "int64 DECIMAL(18,1)",
+          "product_id": "int64",
+          "ref_channel": "binary STRING",
+          "referrer_product_id": "int64",
+          "remove_reason": "binary STRING",
+          "search_type": "binary STRING",
+          "view_source": "binary STRING",
+          "weight_kg": "int64 DECIMAL(18,1)"
+        },
+        "fqn": "local_e1_variant_sorted"
+      }
+    },
+    "queries": [
+      {
+        "label": "e1_string:q1_common",
+        "sql": "SELECT event_type, round(avg(try_cast(get_json_object(payload, '$.price') AS double)), 4) AS v FROM local_e1_string GROUP BY event_type",
+        "seconds": [
+          5.698,
+          5.255,
+          4.269
+        ],
+        "median": 5.255,
+        "result_head": [
+          [
+            "add_to_cart",
+            "147.9629"
+          ],
+          [
+            "page_view",
+            "147.9719"
+          ],
+          [
+            "product_view",
+            "148.1048"
+          ],
+          [
+            "purchase",
+            "147.9985"
+          ],
+          [
+            "refund",
+            "148.0413"
+          ],
+          [
+            "remove_from_cart",
+            "148.0016"
+          ],
+          [
+            "review",
+            "148.1025"
+          ],
+          [
+            "search",
+            "147.9853"
+          ]
+        ],
+        "result_rows": 8,
+        "scan": [
+          {
+            "node": "Scan parquet ",
+            "simple": "FileScan parquet [event_type#36,payload#37] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/claude/cb11-iceberg-v3-variant-shredding/spark-warehouse/ar..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<event_type:string,payload:string>",
+            "schema": "struct<event_type:string,payload:string>",
+            "metrics": {
+              "numFiles": 8,
+              "scanTime": 915,
+              "metadataTime": 0,
+              "filesSize": 69586196,
+              "numOutputRows": 2000000
+            }
+          }
+        ],
+        "read_schema": "struct<event_type:string,payload:string>",
+        "stage_input": {
+          "inputBytes": 46776,
+          "inputRecords": 2000000
+        },
+        "table": "e1_string",
+        "query": "q1_common",
+        "desc": "全行にあるキー（price）でイベント種類ごとの平均"
+      },
+      {
+        "label": "e1_string:q1s_common_subquery",
+        "sql": "SELECT event_type, round(avg(v), 4) AS v FROM (SELECT event_type, try_cast(get_json_object(payload, '$.price') AS double) AS v FROM local_e1_string) GROUP BY event_type",
+        "seconds": [
+          5.772,
+          3.876,
+          4.337
+        ],
+        "median": 4.337,
+        "result_head": [
+          [
+            "add_to_cart",
+            "147.9629"
+          ],
+          [
+            "page_view",
+            "147.9719"
+          ],
+          [
+            "product_view",
+            "148.1048"
+          ],
+          [
+            "purchase",
+            "147.9985"
+          ],
+          [
+            "refund",
+            "148.0413"
+          ],
+          [
+            "remove_from_cart",
+            "148.0016"
+          ],
+          [
+            "review",
+            "148.1025"
+          ],
+          [
+            "search",
+            "147.9853"
+          ]
+        ],
+        "result_rows": 8,
+        "scan": [
+          {
+            "node": "Scan parquet ",
+            "simple": "FileScan parquet [event_type#36,payload#37] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/claude/cb11-iceberg-v3-variant-shredding/spark-warehouse/ar..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<event_type:string,payload:string>",
+            "schema": "struct<event_type:string,payload:string>",
+            "metrics": {
+              "numFiles": 8,
+              "scanTime": 810,
+              "metadataTime": 0,
+              "filesSize": 69586196,
+              "numOutputRows": 2000000
+            }
+          }
+        ],
+        "read_schema": "struct<event_type:string,payload:string>",
+        "stage_input": {
+          "inputBytes": 46776,
+          "inputRecords": 2000000
+        },
+        "table": "e1_string",
+        "query": "q1s_common_subquery",
+        "desc": "q1 と同じ集計を、サブクエリで先にキーを取り出してから行う"
+      },
+      {
+        "label": "e1_string:q2_30pct",
+        "sql": "SELECT try_cast(get_json_object(payload, '$.ref_channel') AS string) AS k, count(*) AS n FROM local_e1_string GROUP BY 1",
+        "seconds": [
+          4.038,
+          3.441,
+          3.492
+        ],
+        "median": 3.492,
+        "result_head": [
+          [
+            "None",
+            "1399834"
+          ],
+          [
+            "ad",
+            "150034"
+          ],
+          [
+            "direct",
+            "150288"
+          ],
+          [
+            "search",
+            "150170"
+          ],
+          [
+            "sns",
+            "149674"
+          ]
+        ],
+        "result_rows": 5,
+        "scan": [
+          {
+            "node": "Scan parquet ",
+            "simple": "FileScan parquet [payload#37] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/claude/cb11-iceberg-v3-variant-shredding/spark-warehouse/ar..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<payload:string>",
+            "schema": "struct<payload:string>",
+            "metrics": {
+              "numFiles": 8,
+              "scanTime": 820,
+              "metadataTime": 0,
+              "filesSize": 69586196,
+              "numOutputRows": 2000000
+            }
+          }
+        ],
+        "read_schema": "struct<payload:string>",
+        "stage_input": {
+          "inputBytes": 46776,
+          "inputRecords": 2000000
+        },
+        "table": "e1_string",
+        "query": "q2_30pct",
+        "desc": "30% の行にあるキー（ref_channel）で件数"
+      },
+      {
+        "label": "e1_string:q3_8pct",
+        "sql": "SELECT count(*) AS n FROM local_e1_string WHERE try_cast(get_json_object(payload, '$.store_id') AS int) = 1234",
+        "seconds": [
+          3.33,
+          2.943,
+          3.33
+        ],
+        "median": 3.33,
+        "result_head": [
+          [
+            "70"
+          ]
+        ],
+        "result_rows": 1,
+        "scan": [
+          {
+            "node": "Scan parquet ",
+            "simple": "FileScan parquet [payload#37] Batched: true, DataFilters: [(try_cast(get_json_object(payload#37, $.store_id) as int) = 1234)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/claude/cb11-iceberg-v3-variant-shredding/spark-warehouse/ar..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<payload:string>",
+            "schema": "struct<payload:string>",
+            "metrics": {
+              "numFiles": 8,
+              "scanTime": 725,
+              "metadataTime": 0,
+              "filesSize": 69586196,
+              "numOutputRows": 2000000
+            }
+          }
+        ],
+        "read_schema": "struct<payload:string>",
+        "stage_input": {
+          "inputBytes": 46776,
+          "inputRecords": 2000000
+        },
+        "table": "e1_string",
+        "query": "q3_8pct",
+        "desc": "8% の行にしかないキー（store_id）で絞り込み"
+      },
+      {
+        "label": "e1_string:q4_nested",
+        "sql": "SELECT try_cast(get_json_object(payload, '$.device.os') AS string) AS k, count(*) AS n FROM local_e1_string GROUP BY 1",
+        "seconds": [
+          3.282,
+          3.464,
+          3.3
+        ],
+        "median": 3.3,
+        "result_head": [
+          [
+            "None",
+            "1799882"
+          ],
+          [
+            "android",
+            "67163"
+          ],
+          [
+            "ios",
+            "66431"
+          ],
+          [
+            "web",
+            "66524"
+          ]
+        ],
+        "result_rows": 4,
+        "scan": [
+          {
+            "node": "Scan parquet ",
+            "simple": "FileScan parquet [payload#37] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/claude/cb11-iceberg-v3-variant-shredding/spark-warehouse/ar..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<payload:string>",
+            "schema": "struct<payload:string>",
+            "metrics": {
+              "numFiles": 8,
+              "scanTime": 804,
+              "metadataTime": 0,
+              "filesSize": 69586196,
+              "numOutputRows": 2000000
+            }
+          }
+        ],
+        "read_schema": "struct<payload:string>",
+        "stage_input": {
+          "inputBytes": 46776,
+          "inputRecords": 2000000
+        },
+        "table": "e1_string",
+        "query": "q4_nested",
+        "desc": "入れ子のキー（device.os）で件数"
+      },
+      {
+        "label": "e1_string:q5_selective",
+        "sql": "SELECT count(*) AS n FROM local_e1_string WHERE try_cast(get_json_object(payload, '$.product_id') AS int) BETWEEN 100 AND 109",
+        "seconds": [
+          5.612,
+          5.61,
+          5.484
+        ],
+        "median": 5.61,
+        "result_head": [
+          [
+            "982"
+          ]
+        ],
+        "result_rows": 1,
+        "scan": [
+          {
+            "node": "Scan parquet ",
+            "simple": "FileScan parquet [payload#37] Batched: true, DataFilters: [(try_cast(get_json_object(payload#37, $.product_id) as int) >= 100), (try_cast(get_json_object(p..., Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/claude/cb11-iceberg-v3-variant-shredding/spark-warehouse/ar..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<payload:string>",
+            "schema": "struct<payload:string>",
+            "metrics": {
+              "numFiles": 8,
+              "scanTime": 653,
+              "metadataTime": 0,
+              "filesSize": 69586196,
+              "numOutputRows": 2000000
+            }
+          }
+        ],
+        "read_schema": "struct<payload:string>",
+        "stage_input": {
+          "inputBytes": 46776,
+          "inputRecords": 2000000
+        },
+        "table": "e1_string",
+        "query": "q5_selective",
+        "desc": "全行にあるキー（product_id）の狭い範囲で絞り込み"
+      },
+      {
+        "label": "e1_string:q6_full",
+        "sql": "SELECT sum(length(payload)) AS n FROM local_e1_string",
+        "seconds": [
+          0.873,
+          0.871,
+          0.795
+        ],
+        "median": 0.871,
+        "result_head": [
+          [
+            "176870677"
+          ]
+        ],
+        "result_rows": 1,
+        "scan": [
+          {
+            "node": "Scan parquet ",
+            "simple": "FileScan parquet [payload#37] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/claude/cb11-iceberg-v3-variant-shredding/spark-warehouse/ar..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<payload:string>",
+            "schema": "struct<payload:string>",
+            "metrics": {
+              "numFiles": 8,
+              "scanTime": 610,
+              "metadataTime": 0,
+              "filesSize": 69586196,
+              "numOutputRows": 2000000
+            }
+          }
+        ],
+        "read_schema": "struct<payload:string>",
+        "stage_input": {
+          "inputBytes": 46776,
+          "inputRecords": 2000000
+        },
+        "table": "e1_string",
+        "query": "q6_full",
+        "desc": "payload 全体を文字列に戻す"
+      },
+      {
+        "label": "e1_struct:q1_common",
+        "sql": "SELECT event_type, round(avg(payload.price), 4) AS v FROM local_e1_struct GROUP BY event_type",
+        "seconds": [
+          0.602,
+          0.437,
+          0.42
+        ],
+        "median": 0.437,
+        "result_head": [
+          [
+            "add_to_cart",
+            "147.9629"
+          ],
+          [
+            "page_view",
+            "147.9719"
+          ],
+          [
+            "product_view",
+            "148.1048"
+          ],
+          [
+            "purchase",
+            "147.9985"
+          ],
+          [
+            "refund",
+            "148.0413"
+          ],
+          [
+            "remove_from_cart",
+            "148.0016"
+          ],
+          [
+            "review",
+            "148.1025"
+          ],
+          [
+            "search",
+            "147.9853"
+          ]
+        ],
+        "result_rows": 8,
+        "scan": [
+          {
+            "node": "Scan parquet ",
+            "simple": "FileScan parquet [event_type#45,payload#46] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/claude/cb11-iceberg-v3-variant-shredding/spark-warehouse/ar..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<event_type:string,payload:struct<price:double>>",
+            "schema": "struct<event_type:string,payload:struct<price:double>>",
+            "metrics": {
+              "numFiles": 8,
+              "scanTime": 153,
+              "metadataTime": 0,
+              "filesSize": 37353572,
+              "numOutputRows": 2000000
+            }
+          }
+        ],
+        "read_schema": "struct<event_type:string,payload:struct<price:double>>",
+        "stage_input": {
+          "inputBytes": 71192,
+          "inputRecords": 2000000
+        },
+        "table": "e1_struct",
+        "query": "q1_common",
+        "desc": "全行にあるキー（price）でイベント種類ごとの平均"
+      },
+      {
+        "label": "e1_struct:q1s_common_subquery",
+        "sql": "SELECT event_type, round(avg(v), 4) AS v FROM (SELECT event_type, payload.price AS v FROM local_e1_struct) GROUP BY event_type",
+        "seconds": [
+          0.461,
+          0.391,
+          0.411
+        ],
+        "median": 0.411,
+        "result_head": [
+          [
+            "add_to_cart",
+            "147.9629"
+          ],
+          [
+            "page_view",
+            "147.9719"
+          ],
+          [
+            "product_view",
+            "148.1048"
+          ],
+          [
+            "purchase",
+            "147.9985"
+          ],
+          [
+            "refund",
+            "148.0413"
+          ],
+          [
+            "remove_from_cart",
+            "148.0016"
+          ],
+          [
+            "review",
+            "148.1025"
+          ],
+          [
+            "search",
+            "147.9853"
+          ]
+        ],
+        "result_rows": 8,
+        "scan": [
+          {
+            "node": "Scan parquet ",
+            "simple": "FileScan parquet [event_type#45,payload#46] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/claude/cb11-iceberg-v3-variant-shredding/spark-warehouse/ar..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<event_type:string,payload:struct<price:double>>",
+            "schema": "struct<event_type:string,payload:struct<price:double>>",
+            "metrics": {
+              "numFiles": 8,
+              "scanTime": 122,
+              "metadataTime": 0,
+              "filesSize": 37353572,
+              "numOutputRows": 2000000
+            }
+          }
+        ],
+        "read_schema": "struct<event_type:string,payload:struct<price:double>>",
+        "stage_input": {
+          "inputBytes": 71192,
+          "inputRecords": 2000000
+        },
+        "table": "e1_struct",
+        "query": "q1s_common_subquery",
+        "desc": "q1 と同じ集計を、サブクエリで先にキーを取り出してから行う"
+      },
+      {
+        "label": "e1_struct:q2_30pct",
+        "sql": "SELECT payload.ref_channel AS k, count(*) AS n FROM local_e1_struct GROUP BY 1",
+        "seconds": [
+          0.357,
+          0.337,
+          0.355
+        ],
+        "median": 0.355,
+        "result_head": [
+          [
+            "None",
+            "1399834"
+          ],
+          [
+            "ad",
+            "150034"
+          ],
+          [
+            "direct",
+            "150288"
+          ],
+          [
+            "search",
+            "150170"
+          ],
+          [
+            "sns",
+            "149674"
+          ]
+        ],
+        "result_rows": 5,
+        "scan": [
+          {
+            "node": "Scan parquet ",
+            "simple": "FileScan parquet [payload#46] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/claude/cb11-iceberg-v3-variant-shredding/spark-warehouse/ar..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<payload:struct<ref_channel:string>>",
+            "schema": "struct<payload:struct<ref_channel:string>>",
+            "metrics": {
+              "numFiles": 8,
+              "scanTime": 135,
+              "metadataTime": 0,
+              "filesSize": 37353572,
+              "numOutputRows": 2000000
+            }
+          }
+        ],
+        "read_schema": "struct<payload:struct<ref_channel:string>>",
+        "stage_input": {
+          "inputBytes": 71192,
+          "inputRecords": 2000000
+        },
+        "table": "e1_struct",
+        "query": "q2_30pct",
+        "desc": "30% の行にあるキー（ref_channel）で件数"
+      },
+      {
+        "label": "e1_struct:q3_8pct",
+        "sql": "SELECT count(*) AS n FROM local_e1_struct WHERE payload.store_id = 1234",
+        "seconds": [
+          0.196,
+          0.127,
+          0.104
+        ],
+        "median": 0.127,
+        "result_head": [
+          [
+            "70"
+          ]
+        ],
+        "result_rows": 1,
+        "scan": [
+          {
+            "node": "Scan parquet ",
+            "simple": "FileScan parquet [payload#46] Batched: true, DataFilters: [isnotnull(payload#46.store_id), (payload#46.store_id = 1234)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/claude/cb11-iceberg-v3-variant-shredding/spark-warehouse/ar..., PartitionFilters: [], PushedFilters: [IsNotNull(payload.store_id), EqualTo(payload.store_id,1234)], ReadSchema: struct<payload:struct<store_id:int>>",
+            "schema": "struct<payload:struct<store_id:int>>",
+            "metrics": {
+              "numFiles": 8,
+              "scanTime": 88,
+              "metadataTime": 0,
+              "filesSize": 37353572,
+              "numOutputRows": 2000000
+            }
+          }
+        ],
+        "read_schema": "struct<payload:struct<store_id:int>>",
+        "stage_input": {
+          "inputBytes": 181856,
+          "inputRecords": 2000000
+        },
+        "table": "e1_struct",
+        "query": "q3_8pct",
+        "desc": "8% の行にしかないキー（store_id）で絞り込み"
+      },
+      {
+        "label": "e1_struct:q4_nested",
+        "sql": "SELECT payload.device.os AS k, count(*) AS n FROM local_e1_struct GROUP BY 1",
+        "seconds": [
+          0.566,
+          0.383,
+          0.343
+        ],
+        "median": 0.383,
+        "result_head": [
+          [
+            "None",
+            "1799882"
+          ],
+          [
+            "android",
+            "67163"
+          ],
+          [
+            "ios",
+            "66431"
+          ],
+          [
+            "web",
+            "66524"
+          ]
+        ],
+        "result_rows": 4,
+        "scan": [
+          {
+            "node": "Scan parquet ",
+            "simple": "FileScan parquet [payload#46] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/claude/cb11-iceberg-v3-variant-shredding/spark-warehouse/ar..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<payload:struct<device:struct<os:string>>>",
+            "schema": "struct<payload:struct<device:struct<os:string>>>",
+            "metrics": {
+              "numFiles": 8,
+              "scanTime": 103,
+              "metadataTime": 0,
+              "filesSize": 37353572,
+              "numOutputRows": 2000000
+            }
+          }
+        ],
+        "read_schema": "struct<payload:struct<device:struct<os:string>>>",
+        "stage_input": {
+          "inputBytes": 71192,
+          "inputRecords": 2000000
+        },
+        "table": "e1_struct",
+        "query": "q4_nested",
+        "desc": "入れ子のキー（device.os）で件数"
+      },
+      {
+        "label": "e1_struct:q5_selective",
+        "sql": "SELECT count(*) AS n FROM local_e1_struct WHERE payload.product_id BETWEEN 100 AND 109",
+        "seconds": [
+          0.16,
+          0.097,
+          0.106
+        ],
+        "median": 0.106,
+        "result_head": [
+          [
+            "982"
+          ]
+        ],
+        "result_rows": 1,
+        "scan": [
+          {
+            "node": "Scan parquet ",
+            "simple": "FileScan parquet [payload#46] Batched: true, DataFilters: [isnotnull(payload#46.product_id), (payload#46.product_id >= 100), (payload#46.product_id <= 109)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/claude/cb11-iceberg-v3-variant-shredding/spark-warehouse/ar..., PartitionFilters: [], PushedFilters: [IsNotNull(payload.product_id), GreaterThanOrEqual(payload.product_id,100), LessThanOrEqual(paylo..., ReadSchema: struct<payload:struct<product_id:int>>",
+            "schema": "struct<payload:struct<product_id:int>>",
+            "metrics": {
+              "numFiles": 8,
+              "scanTime": 93,
+              "metadataTime": 0,
+              "filesSize": 37353572,
+              "numOutputRows": 2000000
+            }
+          }
+        ],
+        "read_schema": "struct<payload:struct<product_id:int>>",
+        "stage_input": {
+          "inputBytes": 229844,
+          "inputRecords": 2000000
+        },
+        "table": "e1_struct",
+        "query": "q5_selective",
+        "desc": "全行にあるキー（product_id）の狭い範囲で絞り込み"
+      },
+      {
+        "label": "e1_struct:q6_full",
+        "sql": "SELECT sum(length(to_json(payload))) AS n FROM local_e1_struct",
+        "seconds": [
+          1.383,
+          1.491,
+          1.396
+        ],
+        "median": 1.396,
+        "result_head": [
+          [
+            "176870677"
+          ]
+        ],
+        "result_rows": 1,
+        "scan": [
+          {
+            "node": "Scan parquet ",
+            "simple": "FileScan parquet [payload#46] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/claude/cb11-iceberg-v3-variant-shredding/spark-warehouse/ar..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<payload:struct<product_id:int,price:double,weight_kg:double,referrer_product_id:int,ref_ch...",
+            "schema": "struct<payload:struct<product_id:int,price:double,weight_kg:double,referrer_product_id:int,ref_channel:string,dwell_ms:int,search_type:string,view_source:string,coupon:string,device:struct<app_ver:int,os:string>,remove_reason:string,store_id:int,rating:int,points:int>>",
+            "metrics": {
+              "numFiles": 8,
+              "scanTime": 370,
+              "metadataTime": 0,
+              "filesSize": 37353572,
+              "numOutputRows": 2000000
+            }
+          }
+        ],
+        "read_schema": "struct<payload:struct<product_id:int,price:double,weight_kg:double,referrer_product_id:int,ref_channel:string,dwell_ms:int,search_type:string,view_source:string,coupon:string,device:struct<app_ver:int,os:string>,remove_reason:string,store_id:int,rating:int,points:int>>",
+        "stage_input": {
+          "inputBytes": 71192,
+          "inputRecords": 2000000
+        },
+        "table": "e1_struct",
+        "query": "q6_full",
+        "desc": "payload 全体を文字列に戻す"
+      },
+      {
+        "label": "e1_variant:q1_common",
+        "sql": "SELECT event_type, round(avg(variant_get(payload, '$.price', 'double')), 4) AS v FROM local_e1_variant GROUP BY event_type",
+        "seconds": [
+          2.375,
+          1.547,
+          1.355
+        ],
+        "median": 1.547,
+        "result_head": [
+          [
+            "add_to_cart",
+            "147.9629"
+          ],
+          [
+            "page_view",
+            "147.9719"
+          ],
+          [
+            "product_view",
+            "148.1048"
+          ],
+          [
+            "purchase",
+            "147.9985"
+          ],
+          [
+            "refund",
+            "148.0413"
+          ],
+          [
+            "remove_from_cart",
+            "148.0016"
+          ],
+          [
+            "review",
+            "148.1025"
+          ],
+          [
+            "search",
+            "147.9853"
+          ]
+        ],
+        "result_rows": 8,
+        "scan": [
+          {
+            "node": "Scan parquet ",
+            "simple": "FileScan parquet [event_type#54,payload#586] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/claude/cb11-iceberg-v3-variant-shredding/spark-warehouse/ar..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<event_type:string,payload:struct<0:variant>>",
+            "schema": "struct<event_type:string,payload:struct<0:variant>>",
+            "metrics": {
+              "numFiles": 8,
+              "scanTime": 575,
+              "metadataTime": 0,
+              "filesSize": 53264802,
+              "numOutputRows": 2000000
+            }
+          }
+        ],
+        "read_schema": "struct<event_type:string,payload:struct<0:variant>>",
+        "stage_input": {
+          "inputBytes": 47060,
+          "inputRecords": 2000000
+        },
+        "table": "e1_variant",
+        "query": "q1_common",
+        "desc": "全行にあるキー（price）でイベント種類ごとの平均"
+      },
+      {
+        "label": "e1_variant:q1s_common_subquery",
+        "sql": "SELECT event_type, round(avg(v), 4) AS v FROM (SELECT event_type, variant_get(payload, '$.price', 'double') AS v FROM local_e1_variant) GROUP BY event_type",
+        "seconds": [
+          1.41,
+          1.271,
+          1.22
+        ],
+        "median": 1.271,
+        "result_head": [
+          [
+            "add_to_cart",
+            "147.9629"
+          ],
+          [
+            "page_view",
+            "147.9719"
+          ],
+          [
+            "product_view",
+            "148.1048"
+          ],
+          [
+            "purchase",
+            "147.9985"
+          ],
+          [
+            "refund",
+            "148.0413"
+          ],
+          [
+            "remove_from_cart",
+            "148.0016"
+          ],
+          [
+            "review",
+            "148.1025"
+          ],
+          [
+            "search",
+            "147.9853"
+          ]
+        ],
+        "result_rows": 8,
+        "scan": [
+          {
+            "node": "Scan parquet ",
+            "simple": "FileScan parquet [event_type#54,payload#626] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/claude/cb11-iceberg-v3-variant-shredding/spark-warehouse/ar..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<event_type:string,payload:struct<0:double>>",
+            "schema": "struct<event_type:string,payload:struct<0:double>>",
+            "metrics": {
+              "numFiles": 8,
+              "scanTime": 3168,
+              "metadataTime": 0,
+              "filesSize": 53264802,
+              "numOutputRows": 2000000
+            }
+          }
+        ],
+        "read_schema": "struct<event_type:string,payload:struct<0:double>>",
+        "stage_input": {
+          "inputBytes": 47060,
+          "inputRecords": 2000000
+        },
+        "table": "e1_variant",
+        "query": "q1s_common_subquery",
+        "desc": "q1 と同じ集計を、サブクエリで先にキーを取り出してから行う"
+      },
+      {
+        "label": "e1_variant:q2_30pct",
+        "sql": "SELECT variant_get(payload, '$.ref_channel', 'string') AS k, count(*) AS n FROM local_e1_variant GROUP BY 1",
+        "seconds": [
+          0.791,
+          1.02,
+          0.828
+        ],
+        "median": 0.828,
+        "result_head": [
+          [
+            "None",
+            "1399834"
+          ],
+          [
+            "ad",
+            "150034"
+          ],
+          [
+            "direct",
+            "150288"
+          ],
+          [
+            "search",
+            "150170"
+          ],
+          [
+            "sns",
+            "149674"
+          ]
+        ],
+        "result_rows": 5,
+        "scan": [
+          {
+            "node": "Scan parquet ",
+            "simple": "FileScan parquet [payload#658] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/claude/cb11-iceberg-v3-variant-shredding/spark-warehouse/ar..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<payload:struct<0:string>>",
+            "schema": "struct<payload:struct<0:string>>",
+            "metrics": {
+              "numFiles": 8,
+              "scanTime": 1937,
+              "metadataTime": 0,
+              "filesSize": 53264802,
+              "numOutputRows": 2000000
+            }
+          }
+        ],
+        "read_schema": "struct<payload:struct<0:string>>",
+        "stage_input": {
+          "inputBytes": 47060,
+          "inputRecords": 2000000
+        },
+        "table": "e1_variant",
+        "query": "q2_30pct",
+        "desc": "30% の行にあるキー（ref_channel）で件数"
+      },
+      {
+        "label": "e1_variant:q3_8pct",
+        "sql": "SELECT count(*) AS n FROM local_e1_variant WHERE variant_get(payload, '$.store_id', 'int') = 1234",
+        "seconds": [
+          0.484,
+          0.434,
+          0.419
+        ],
+        "median": 0.434,
+        "result_head": [
+          [
+            "70"
+          ]
+        ],
+        "result_rows": 1,
+        "scan": [
+          {
+            "node": "Scan parquet ",
+            "simple": "FileScan parquet [payload#678] Batched: true, DataFilters: [isnotnull(payload#678), (payload#678.0 = 1234)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/claude/cb11-iceberg-v3-variant-shredding/spark-warehouse/ar..., PartitionFilters: [], PushedFilters: [IsNotNull(payload), EqualTo(payload.`0`,1234)], ReadSchema: struct<payload:struct<0:int>>",
+            "schema": "struct<payload:struct<0:int>>",
+            "metrics": {
+              "numFiles": 8,
+              "scanTime": 979,
+              "metadataTime": 0,
+              "filesSize": 53264802,
+              "numOutputRows": 2000000
+            }
+          }
+        ],
+        "read_schema": "struct<payload:struct<0:int>>",
+        "stage_input": {
+          "inputBytes": 47060,
+          "inputRecords": 2000000
+        },
+        "table": "e1_variant",
+        "query": "q3_8pct",
+        "desc": "8% の行にしかないキー（store_id）で絞り込み"
+      },
+      {
+        "label": "e1_variant:q4_nested",
+        "sql": "SELECT variant_get(payload, '$.device.os', 'string') AS k, count(*) AS n FROM local_e1_variant GROUP BY 1",
+        "seconds": [
+          0.764,
+          0.683,
+          0.81
+        ],
+        "median": 0.764,
+        "result_head": [
+          [
+            "None",
+            "1799882"
+          ],
+          [
+            "android",
+            "67163"
+          ],
+          [
+            "ios",
+            "66431"
+          ],
+          [
+            "web",
+            "66524"
+          ]
+        ],
+        "result_rows": 4,
+        "scan": [
+          {
+            "node": "Scan parquet ",
+            "simple": "FileScan parquet [payload#706] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/claude/cb11-iceberg-v3-variant-shredding/spark-warehouse/ar..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<payload:struct<0:string>>",
+            "schema": "struct<payload:struct<0:string>>",
+            "metrics": {
+              "numFiles": 8,
+              "scanTime": 1505,
+              "metadataTime": 0,
+              "filesSize": 53264802,
+              "numOutputRows": 2000000
+            }
+          }
+        ],
+        "read_schema": "struct<payload:struct<0:string>>",
+        "stage_input": {
+          "inputBytes": 47060,
+          "inputRecords": 2000000
+        },
+        "table": "e1_variant",
+        "query": "q4_nested",
+        "desc": "入れ子のキー（device.os）で件数"
+      },
+      {
+        "label": "e1_variant:q5_selective",
+        "sql": "SELECT count(*) AS n FROM local_e1_variant WHERE variant_get(payload, '$.product_id', 'int') BETWEEN 100 AND 109",
+        "seconds": [
+          0.977,
+          1.009,
+          1.055
+        ],
+        "median": 1.009,
+        "result_head": [
+          [
+            "982"
+          ]
+        ],
+        "result_rows": 1,
+        "scan": [
+          {
+            "node": "Scan parquet ",
+            "simple": "FileScan parquet [payload#730] Batched: true, DataFilters: [isnotnull(payload#730), (payload#730.0 >= 100), (payload#730.0 <= 109)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/claude/cb11-iceberg-v3-variant-shredding/spark-warehouse/ar..., PartitionFilters: [], PushedFilters: [IsNotNull(payload), GreaterThanOrEqual(payload.`0`,100), LessThanOrEqual(payload.`0`,109)], ReadSchema: struct<payload:struct<0:int>>",
+            "schema": "struct<payload:struct<0:int>>",
+            "metrics": {
+              "numFiles": 8,
+              "scanTime": 3336,
+              "metadataTime": 0,
+              "filesSize": 53264802,
+              "numOutputRows": 2000000
+            }
+          }
+        ],
+        "read_schema": "struct<payload:struct<0:int>>",
+        "stage_input": {
+          "inputBytes": 47060,
+          "inputRecords": 2000000
+        },
+        "table": "e1_variant",
+        "query": "q5_selective",
+        "desc": "全行にあるキー（product_id）の狭い範囲で絞り込み"
+      },
+      {
+        "label": "e1_variant:q6_full",
+        "sql": "SELECT sum(length(to_json(payload))) AS n FROM local_e1_variant",
+        "seconds": [
+          6.843,
+          8.741,
+          7.043
+        ],
+        "median": 7.043,
+        "result_head": [
+          [
+            "176059255"
+          ]
+        ],
+        "result_rows": 1,
+        "scan": [
+          {
+            "node": "Scan parquet ",
+            "simple": "FileScan parquet [payload#753] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/claude/cb11-iceberg-v3-variant-shredding/spark-warehouse/ar..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<payload:struct<0:variant>>",
+            "schema": "struct<payload:struct<0:variant>>",
+            "metrics": {
+              "numFiles": 8,
+              "scanTime": 729,
+              "metadataTime": 0,
+              "filesSize": 53264802,
+              "numOutputRows": 2000000
+            }
+          }
+        ],
+        "read_schema": "struct<payload:struct<0:variant>>",
+        "stage_input": {
+          "inputBytes": 47060,
+          "inputRecords": 2000000
+        },
+        "table": "e1_variant",
+        "query": "q6_full",
+        "desc": "payload 全体を文字列に戻す"
+      },
+      {
+        "label": "e1_variant_shred:q1_common",
+        "sql": "SELECT event_type, round(avg(variant_get(payload, '$.price', 'double')), 4) AS v FROM local_e1_variant_shred GROUP BY event_type",
+        "seconds": [
+          2.562,
+          2.265,
+          2.501
+        ],
+        "median": 2.501,
+        "result_head": [
+          [
+            "add_to_cart",
+            "147.9629"
+          ],
+          [
+            "page_view",
+            "147.9719"
+          ],
+          [
+            "product_view",
+            "148.1048"
+          ],
+          [
+            "purchase",
+            "147.9985"
+          ],
+          [
+            "refund",
+            "148.0413"
+          ],
+          [
+            "remove_from_cart",
+            "148.0016"
+          ],
+          [
+            "review",
+            "148.1025"
+          ],
+          [
+            "search",
+            "147.9853"
+          ]
+        ],
+        "result_rows": 8,
+        "scan": [
+          {
+            "node": "Scan parquet ",
+            "simple": "FileScan parquet [event_type#64,payload#786] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/claude/cb11-iceberg-v3-variant-shredding/spark-warehouse/ar..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<event_type:string,payload:struct<0:variant>>",
+            "schema": "struct<event_type:string,payload:struct<0:variant>>",
+            "metrics": {
+              "numFiles": 8,
+              "scanTime": 4598,
+              "metadataTime": 0,
+              "filesSize": 34497096,
+              "numOutputRows": 2000000
+            }
+          }
+        ],
+        "read_schema": "struct<event_type:string,payload:struct<0:variant>>",
+        "stage_input": {
+          "inputBytes": 74224,
+          "inputRecords": 2000000
+        },
+        "table": "e1_variant_shred",
+        "query": "q1_common",
+        "desc": "全行にあるキー（price）でイベント種類ごとの平均"
+      },
+      {
+        "label": "e1_variant_shred:q1s_common_subquery",
+        "sql": "SELECT event_type, round(avg(v), 4) AS v FROM (SELECT event_type, variant_get(payload, '$.price', 'double') AS v FROM local_e1_variant_shred) GROUP BY event_type",
+        "seconds": [
+          0.669,
+          0.576,
+          0.723
+        ],
+        "median": 0.669,
+        "result_head": [
+          [
+            "add_to_cart",
+            "147.9629"
+          ],
+          [
+            "page_view",
+            "147.9719"
+          ],
+          [
+            "product_view",
+            "148.1048"
+          ],
+          [
+            "purchase",
+            "147.9985"
+          ],
+          [
+            "refund",
+            "148.0413"
+          ],
+          [
+            "remove_from_cart",
+            "148.0016"
+          ],
+          [
+            "review",
+            "148.1025"
+          ],
+          [
+            "search",
+            "147.9853"
+          ]
+        ],
+        "result_rows": 8,
+        "scan": [
+          {
+            "node": "Scan parquet ",
+            "simple": "FileScan parquet [event_type#64,payload#826] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/claude/cb11-iceberg-v3-variant-shredding/spark-warehouse/ar..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<event_type:string,payload:struct<0:double>>",
+            "schema": "struct<event_type:string,payload:struct<0:double>>",
+            "metrics": {
+              "numFiles": 8,
+              "scanTime": 1030,
+              "metadataTime": 0,
+              "filesSize": 34497096,
+              "numOutputRows": 2000000
+            }
+          }
+        ],
+        "read_schema": "struct<event_type:string,payload:struct<0:double>>",
+        "stage_input": {
+          "inputBytes": 74224,
+          "inputRecords": 2000000
+        },
+        "table": "e1_variant_shred",
+        "query": "q1s_common_subquery",
+        "desc": "q1 と同じ集計を、サブクエリで先にキーを取り出してから行う"
+      },
+      {
+        "label": "e1_variant_shred:q2_30pct",
+        "sql": "SELECT variant_get(payload, '$.ref_channel', 'string') AS k, count(*) AS n FROM local_e1_variant_shred GROUP BY 1",
+        "seconds": [
+          0.623,
+          0.598,
+          0.557
+        ],
+        "median": 0.598,
+        "result_head": [
+          [
+            "None",
+            "1399834"
+          ],
+          [
+            "ad",
+            "150034"
+          ],
+          [
+            "direct",
+            "150288"
+          ],
+          [
+            "search",
+            "150170"
+          ],
+          [
+            "sns",
+            "149674"
+          ]
+        ],
+        "result_rows": 5,
+        "scan": [
+          {
+            "node": "Scan parquet ",
+            "simple": "FileScan parquet [payload#858] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/claude/cb11-iceberg-v3-variant-shredding/spark-warehouse/ar..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<payload:struct<0:string>>",
+            "schema": "struct<payload:struct<0:string>>",
+            "metrics": {
+              "numFiles": 8,
+              "scanTime": 814,
+              "metadataTime": 0,
+              "filesSize": 34497096,
+              "numOutputRows": 2000000
+            }
+          }
+        ],
+        "read_schema": "struct<payload:struct<0:string>>",
+        "stage_input": {
+          "inputBytes": 74224,
+          "inputRecords": 2000000
+        },
+        "table": "e1_variant_shred",
+        "query": "q2_30pct",
+        "desc": "30% の行にあるキー（ref_channel）で件数"
+      },
+      {
+        "label": "e1_variant_shred:q3_8pct",
+        "sql": "SELECT count(*) AS n FROM local_e1_variant_shred WHERE variant_get(payload, '$.store_id', 'int') = 1234",
+        "seconds": [
+          0.397,
+          0.44,
+          0.457
+        ],
+        "median": 0.44,
+        "result_head": [
+          [
+            "70"
+          ]
+        ],
+        "result_rows": 1,
+        "scan": [
+          {
+            "node": "Scan parquet ",
+            "simple": "FileScan parquet [payload#878] Batched: true, DataFilters: [isnotnull(payload#878), (payload#878.0 = 1234)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/claude/cb11-iceberg-v3-variant-shredding/spark-warehouse/ar..., PartitionFilters: [], PushedFilters: [IsNotNull(payload), EqualTo(payload.`0`,1234)], ReadSchema: struct<payload:struct<0:int>>",
+            "schema": "struct<payload:struct<0:int>>",
+            "metrics": {
+              "numFiles": 8,
+              "scanTime": 1086,
+              "metadataTime": 0,
+              "filesSize": 34497096,
+              "numOutputRows": 2000000
+            }
+          }
+        ],
+        "read_schema": "struct<payload:struct<0:int>>",
+        "stage_input": {
+          "inputBytes": 74224,
+          "inputRecords": 2000000
+        },
+        "table": "e1_variant_shred",
+        "query": "q3_8pct",
+        "desc": "8% の行にしかないキー（store_id）で絞り込み"
+      },
+      {
+        "label": "e1_variant_shred:q4_nested",
+        "sql": "SELECT variant_get(payload, '$.device.os', 'string') AS k, count(*) AS n FROM local_e1_variant_shred GROUP BY 1",
+        "seconds": [
+          0.557,
+          0.641,
+          0.684
+        ],
+        "median": 0.641,
+        "result_head": [
+          [
+            "None",
+            "1799882"
+          ],
+          [
+            "android",
+            "67163"
+          ],
+          [
+            "ios",
+            "66431"
+          ],
+          [
+            "web",
+            "66524"
+          ]
+        ],
+        "result_rows": 4,
+        "scan": [
+          {
+            "node": "Scan parquet ",
+            "simple": "FileScan parquet [payload#906] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/claude/cb11-iceberg-v3-variant-shredding/spark-warehouse/ar..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<payload:struct<0:string>>",
+            "schema": "struct<payload:struct<0:string>>",
+            "metrics": {
+              "numFiles": 8,
+              "scanTime": 1163,
+              "metadataTime": 0,
+              "filesSize": 34497096,
+              "numOutputRows": 2000000
+            }
+          }
+        ],
+        "read_schema": "struct<payload:struct<0:string>>",
+        "stage_input": {
+          "inputBytes": 74224,
+          "inputRecords": 2000000
+        },
+        "table": "e1_variant_shred",
+        "query": "q4_nested",
+        "desc": "入れ子のキー（device.os）で件数"
+      },
+      {
+        "label": "e1_variant_shred:q5_selective",
+        "sql": "SELECT count(*) AS n FROM local_e1_variant_shred WHERE variant_get(payload, '$.product_id', 'int') BETWEEN 100 AND 109",
+        "seconds": [
+          0.391,
+          0.504,
+          0.461
+        ],
+        "median": 0.461,
+        "result_head": [
+          [
+            "982"
+          ]
+        ],
+        "result_rows": 1,
+        "scan": [
+          {
+            "node": "Scan parquet ",
+            "simple": "FileScan parquet [payload#930] Batched: true, DataFilters: [isnotnull(payload#930), (payload#930.0 >= 100), (payload#930.0 <= 109)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/claude/cb11-iceberg-v3-variant-shredding/spark-warehouse/ar..., PartitionFilters: [], PushedFilters: [IsNotNull(payload), GreaterThanOrEqual(payload.`0`,100), LessThanOrEqual(payload.`0`,109)], ReadSchema: struct<payload:struct<0:int>>",
+            "schema": "struct<payload:struct<0:int>>",
+            "metrics": {
+              "numFiles": 8,
+              "scanTime": 993,
+              "metadataTime": 0,
+              "filesSize": 34497096,
+              "numOutputRows": 2000000
+            }
+          }
+        ],
+        "read_schema": "struct<payload:struct<0:int>>",
+        "stage_input": {
+          "inputBytes": 74224,
+          "inputRecords": 2000000
+        },
+        "table": "e1_variant_shred",
+        "query": "q5_selective",
+        "desc": "全行にあるキー（product_id）の狭い範囲で絞り込み"
+      },
+      {
+        "label": "e1_variant_shred:q6_full",
+        "sql": "SELECT sum(length(to_json(payload))) AS n FROM local_e1_variant_shred",
+        "seconds": [
+          8.362,
+          7.766,
+          7.63
+        ],
+        "median": 7.766,
+        "result_head": [
+          [
+            "176059255"
+          ]
+        ],
+        "result_rows": 1,
+        "scan": [
+          {
+            "node": "Scan parquet ",
+            "simple": "FileScan parquet [payload#953] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/claude/cb11-iceberg-v3-variant-shredding/spark-warehouse/ar..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<payload:struct<0:variant>>",
+            "schema": "struct<payload:struct<0:variant>>",
+            "metrics": {
+              "numFiles": 8,
+              "scanTime": 4169,
+              "metadataTime": 0,
+              "filesSize": 34497096,
+              "numOutputRows": 2000000
+            }
+          }
+        ],
+        "read_schema": "struct<payload:struct<0:variant>>",
+        "stage_input": {
+          "inputBytes": 74224,
+          "inputRecords": 2000000
+        },
+        "table": "e1_variant_shred",
+        "query": "q6_full",
+        "desc": "payload 全体を文字列に戻す"
+      },
+      {
+        "label": "e1_variant_default:q1_common",
+        "sql": "SELECT event_type, round(avg(variant_get(payload, '$.price', 'double')), 4) AS v FROM local_e1_variant_default GROUP BY event_type",
+        "seconds": [
+          2.256,
+          2.261,
+          2.229
+        ],
+        "median": 2.256,
+        "result_head": [
+          [
+            "add_to_cart",
+            "147.9629"
+          ],
+          [
+            "page_view",
+            "147.9719"
+          ],
+          [
+            "product_view",
+            "148.1048"
+          ],
+          [
+            "purchase",
+            "147.9985"
+          ],
+          [
+            "refund",
+            "148.0413"
+          ],
+          [
+            "remove_from_cart",
+            "148.0016"
+          ],
+          [
+            "review",
+            "148.1025"
+          ],
+          [
+            "search",
+            "147.9853"
+          ]
+        ],
+        "result_rows": 8,
+        "scan": [
+          {
+            "node": "Scan parquet ",
+            "simple": "FileScan parquet [event_type#74,payload#986] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/claude/cb11-iceberg-v3-variant-shredding/spark-warehouse/ar..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<event_type:string,payload:struct<0:variant>>",
+            "schema": "struct<event_type:string,payload:struct<0:variant>>",
+            "metrics": {
+              "numFiles": 8,
+              "scanTime": 3952,
+              "metadataTime": 0,
+              "filesSize": 34497096,
+              "numOutputRows": 2000000
+            }
+          }
+        ],
+        "read_schema": "struct<event_type:string,payload:struct<0:variant>>",
+        "stage_input": {
+          "inputBytes": 74224,
+          "inputRecords": 2000000
+        },
+        "table": "e1_variant_default",
+        "query": "q1_common",
+        "desc": "全行にあるキー（price）でイベント種類ごとの平均"
+      },
+      {
+        "label": "e1_variant_default:q1s_common_subquery",
+        "sql": "SELECT event_type, round(avg(v), 4) AS v FROM (SELECT event_type, variant_get(payload, '$.price', 'double') AS v FROM local_e1_variant_default) GROUP BY event_type",
+        "seconds": [
+          0.703,
+          0.622,
+          0.63
+        ],
+        "median": 0.63,
+        "result_head": [
+          [
+            "add_to_cart",
+            "147.9629"
+          ],
+          [
+            "page_view",
+            "147.9719"
+          ],
+          [
+            "product_view",
+            "148.1048"
+          ],
+          [
+            "purchase",
+            "147.9985"
+          ],
+          [
+            "refund",
+            "148.0413"
+          ],
+          [
+            "remove_from_cart",
+            "148.0016"
+          ],
+          [
+            "review",
+            "148.1025"
+          ],
+          [
+            "search",
+            "147.9853"
+          ]
+        ],
+        "result_rows": 8,
+        "scan": [
+          {
+            "node": "Scan parquet ",
+            "simple": "FileScan parquet [event_type#74,payload#1026] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/claude/cb11-iceberg-v3-variant-shredding/spark-warehouse/ar..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<event_type:string,payload:struct<0:double>>",
+            "schema": "struct<event_type:string,payload:struct<0:double>>",
+            "metrics": {
+              "numFiles": 8,
+              "scanTime": 917,
+              "metadataTime": 0,
+              "filesSize": 34497096,
+              "numOutputRows": 2000000
+            }
+          }
+        ],
+        "read_schema": "struct<event_type:string,payload:struct<0:double>>",
+        "stage_input": {
+          "inputBytes": 74224,
+          "inputRecords": 2000000
+        },
+        "table": "e1_variant_default",
+        "query": "q1s_common_subquery",
+        "desc": "q1 と同じ集計を、サブクエリで先にキーを取り出してから行う"
+      },
+      {
+        "label": "e1_variant_default:q2_30pct",
+        "sql": "SELECT variant_get(payload, '$.ref_channel', 'string') AS k, count(*) AS n FROM local_e1_variant_default GROUP BY 1",
+        "seconds": [
+          0.624,
+          0.604,
+          0.577
+        ],
+        "median": 0.604,
+        "result_head": [
+          [
+            "None",
+            "1399834"
+          ],
+          [
+            "ad",
+            "150034"
+          ],
+          [
+            "direct",
+            "150288"
+          ],
+          [
+            "search",
+            "150170"
+          ],
+          [
+            "sns",
+            "149674"
+          ]
+        ],
+        "result_rows": 5,
+        "scan": [
+          {
+            "node": "Scan parquet ",
+            "simple": "FileScan parquet [payload#1058] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/claude/cb11-iceberg-v3-variant-shredding/spark-warehouse/ar..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<payload:struct<0:string>>",
+            "schema": "struct<payload:struct<0:string>>",
+            "metrics": {
+              "numFiles": 8,
+              "scanTime": 916,
+              "metadataTime": 0,
+              "filesSize": 34497096,
+              "numOutputRows": 2000000
+            }
+          }
+        ],
+        "read_schema": "struct<payload:struct<0:string>>",
+        "stage_input": {
+          "inputBytes": 74224,
+          "inputRecords": 2000000
+        },
+        "table": "e1_variant_default",
+        "query": "q2_30pct",
+        "desc": "30% の行にあるキー（ref_channel）で件数"
+      },
+      {
+        "label": "e1_variant_default:q3_8pct",
+        "sql": "SELECT count(*) AS n FROM local_e1_variant_default WHERE variant_get(payload, '$.store_id', 'int') = 1234",
+        "seconds": [
+          0.582,
+          0.424,
+          0.508
+        ],
+        "median": 0.508,
+        "result_head": [
+          [
+            "70"
+          ]
+        ],
+        "result_rows": 1,
+        "scan": [
+          {
+            "node": "Scan parquet ",
+            "simple": "FileScan parquet [payload#1078] Batched: true, DataFilters: [isnotnull(payload#1078), (payload#1078.0 = 1234)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/claude/cb11-iceberg-v3-variant-shredding/spark-warehouse/ar..., PartitionFilters: [], PushedFilters: [IsNotNull(payload), EqualTo(payload.`0`,1234)], ReadSchema: struct<payload:struct<0:int>>",
+            "schema": "struct<payload:struct<0:int>>",
+            "metrics": {
+              "numFiles": 8,
+              "scanTime": 1004,
+              "metadataTime": 0,
+              "filesSize": 34497096,
+              "numOutputRows": 2000000
+            }
+          }
+        ],
+        "read_schema": "struct<payload:struct<0:int>>",
+        "stage_input": {
+          "inputBytes": 74224,
+          "inputRecords": 2000000
+        },
+        "table": "e1_variant_default",
+        "query": "q3_8pct",
+        "desc": "8% の行にしかないキー（store_id）で絞り込み"
+      },
+      {
+        "label": "e1_variant_default:q4_nested",
+        "sql": "SELECT variant_get(payload, '$.device.os', 'string') AS k, count(*) AS n FROM local_e1_variant_default GROUP BY 1",
+        "seconds": [
+          0.579,
+          0.643,
+          0.542
+        ],
+        "median": 0.579,
+        "result_head": [
+          [
+            "None",
+            "1799882"
+          ],
+          [
+            "android",
+            "67163"
+          ],
+          [
+            "ios",
+            "66431"
+          ],
+          [
+            "web",
+            "66524"
+          ]
+        ],
+        "result_rows": 4,
+        "scan": [
+          {
+            "node": "Scan parquet ",
+            "simple": "FileScan parquet [payload#1106] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/claude/cb11-iceberg-v3-variant-shredding/spark-warehouse/ar..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<payload:struct<0:string>>",
+            "schema": "struct<payload:struct<0:string>>",
+            "metrics": {
+              "numFiles": 8,
+              "scanTime": 848,
+              "metadataTime": 0,
+              "filesSize": 34497096,
+              "numOutputRows": 2000000
+            }
+          }
+        ],
+        "read_schema": "struct<payload:struct<0:string>>",
+        "stage_input": {
+          "inputBytes": 74224,
+          "inputRecords": 2000000
+        },
+        "table": "e1_variant_default",
+        "query": "q4_nested",
+        "desc": "入れ子のキー（device.os）で件数"
+      },
+      {
+        "label": "e1_variant_default:q5_selective",
+        "sql": "SELECT count(*) AS n FROM local_e1_variant_default WHERE variant_get(payload, '$.product_id', 'int') BETWEEN 100 AND 109",
+        "seconds": [
+          0.409,
+          0.384,
+          0.413
+        ],
+        "median": 0.409,
+        "result_head": [
+          [
+            "982"
+          ]
+        ],
+        "result_rows": 1,
+        "scan": [
+          {
+            "node": "Scan parquet ",
+            "simple": "FileScan parquet [payload#1130] Batched: true, DataFilters: [isnotnull(payload#1130), (payload#1130.0 >= 100), (payload#1130.0 <= 109)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/claude/cb11-iceberg-v3-variant-shredding/spark-warehouse/ar..., PartitionFilters: [], PushedFilters: [IsNotNull(payload), GreaterThanOrEqual(payload.`0`,100), LessThanOrEqual(payload.`0`,109)], ReadSchema: struct<payload:struct<0:int>>",
+            "schema": "struct<payload:struct<0:int>>",
+            "metrics": {
+              "numFiles": 8,
+              "scanTime": 838,
+              "metadataTime": 0,
+              "filesSize": 34497096,
+              "numOutputRows": 2000000
+            }
+          }
+        ],
+        "read_schema": "struct<payload:struct<0:int>>",
+        "stage_input": {
+          "inputBytes": 74224,
+          "inputRecords": 2000000
+        },
+        "table": "e1_variant_default",
+        "query": "q5_selective",
+        "desc": "全行にあるキー（product_id）の狭い範囲で絞り込み"
+      },
+      {
+        "label": "e1_variant_default:q6_full",
+        "sql": "SELECT sum(length(to_json(payload))) AS n FROM local_e1_variant_default",
+        "seconds": [
+          7.804,
+          7.657,
+          8.061
+        ],
+        "median": 7.804,
+        "result_head": [
+          [
+            "176059255"
+          ]
+        ],
+        "result_rows": 1,
+        "scan": [
+          {
+            "node": "Scan parquet ",
+            "simple": "FileScan parquet [payload#1153] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/claude/cb11-iceberg-v3-variant-shredding/spark-warehouse/ar..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<payload:struct<0:variant>>",
+            "schema": "struct<payload:struct<0:variant>>",
+            "metrics": {
+              "numFiles": 8,
+              "scanTime": 4473,
+              "metadataTime": 0,
+              "filesSize": 34497096,
+              "numOutputRows": 2000000
+            }
+          }
+        ],
+        "read_schema": "struct<payload:struct<0:variant>>",
+        "stage_input": {
+          "inputBytes": 74224,
+          "inputRecords": 2000000
+        },
+        "table": "e1_variant_default",
+        "query": "q6_full",
+        "desc": "payload 全体を文字列に戻す"
+      },
+      {
+        "label": "e1_variant_sorted:q1_common",
+        "sql": "SELECT event_type, round(avg(variant_get(payload, '$.price', 'double')), 4) AS v FROM local_e1_variant_sorted GROUP BY event_type",
+        "seconds": [
+          2.37,
+          2.179,
+          2.111
+        ],
+        "median": 2.179,
+        "result_head": [
+          [
+            "add_to_cart",
+            "147.9629"
+          ],
+          [
+            "page_view",
+            "147.9719"
+          ],
+          [
+            "product_view",
+            "148.1048"
+          ],
+          [
+            "purchase",
+            "147.9985"
+          ],
+          [
+            "refund",
+            "148.0413"
+          ],
+          [
+            "remove_from_cart",
+            "148.0016"
+          ],
+          [
+            "review",
+            "148.1025"
+          ],
+          [
+            "search",
+            "147.9853"
+          ]
+        ],
+        "result_rows": 8,
+        "scan": [
+          {
+            "node": "Scan parquet ",
+            "simple": "FileScan parquet [event_type#86,payload#1186] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/claude/cb11-iceberg-v3-variant-shredding/spark-warehouse/ar..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<event_type:string,payload:struct<0:variant>>",
+            "schema": "struct<event_type:string,payload:struct<0:variant>>",
+            "metrics": {
+              "numFiles": 8,
+              "scanTime": 3762,
+              "metadataTime": 0,
+              "filesSize": 42062415,
+              "numOutputRows": 2000000
+            }
+          }
+        ],
+        "read_schema": "struct<event_type:string,payload:struct<0:variant>>",
+        "stage_input": {
+          "inputBytes": 76818,
+          "inputRecords": 2000000
+        },
+        "table": "e1_variant_sorted",
+        "query": "q1_common",
+        "desc": "全行にあるキー（price）でイベント種類ごとの平均"
+      },
+      {
+        "label": "e1_variant_sorted:q1s_common_subquery",
+        "sql": "SELECT event_type, round(avg(v), 4) AS v FROM (SELECT event_type, variant_get(payload, '$.price', 'double') AS v FROM local_e1_variant_sorted) GROUP BY event_type",
+        "seconds": [
+          0.539,
+          0.6,
+          0.528
+        ],
+        "median": 0.539,
+        "result_head": [
+          [
+            "add_to_cart",
+            "147.9629"
+          ],
+          [
+            "page_view",
+            "147.9719"
+          ],
+          [
+            "product_view",
+            "148.1048"
+          ],
+          [
+            "purchase",
+            "147.9985"
+          ],
+          [
+            "refund",
+            "148.0413"
+          ],
+          [
+            "remove_from_cart",
+            "148.0016"
+          ],
+          [
+            "review",
+            "148.1025"
+          ],
+          [
+            "search",
+            "147.9853"
+          ]
+        ],
+        "result_rows": 8,
+        "scan": [
+          {
+            "node": "Scan parquet ",
+            "simple": "FileScan parquet [event_type#86,payload#1226] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/claude/cb11-iceberg-v3-variant-shredding/spark-warehouse/ar..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<event_type:string,payload:struct<0:double>>",
+            "schema": "struct<event_type:string,payload:struct<0:double>>",
+            "metrics": {
+              "numFiles": 8,
+              "scanTime": 773,
+              "metadataTime": 0,
+              "filesSize": 42062415,
+              "numOutputRows": 2000000
+            }
+          }
+        ],
+        "read_schema": "struct<event_type:string,payload:struct<0:double>>",
+        "stage_input": {
+          "inputBytes": 76818,
+          "inputRecords": 2000000
+        },
+        "table": "e1_variant_sorted",
+        "query": "q1s_common_subquery",
+        "desc": "q1 と同じ集計を、サブクエリで先にキーを取り出してから行う"
+      },
+      {
+        "label": "e1_variant_sorted:q2_30pct",
+        "sql": "SELECT variant_get(payload, '$.ref_channel', 'string') AS k, count(*) AS n FROM local_e1_variant_sorted GROUP BY 1",
+        "seconds": [
+          0.581,
+          0.593,
+          0.534
+        ],
+        "median": 0.581,
+        "result_head": [
+          [
+            "None",
+            "1399834"
+          ],
+          [
+            "ad",
+            "150034"
+          ],
+          [
+            "direct",
+            "150288"
+          ],
+          [
+            "search",
+            "150170"
+          ],
+          [
+            "sns",
+            "149674"
+          ]
+        ],
+        "result_rows": 5,
+        "scan": [
+          {
+            "node": "Scan parquet ",
+            "simple": "FileScan parquet [payload#1258] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/claude/cb11-iceberg-v3-variant-shredding/spark-warehouse/ar..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<payload:struct<0:string>>",
+            "schema": "struct<payload:struct<0:string>>",
+            "metrics": {
+              "numFiles": 8,
+              "scanTime": 713,
+              "metadataTime": 0,
+              "filesSize": 42062415,
+              "numOutputRows": 2000000
+            }
+          }
+        ],
+        "read_schema": "struct<payload:struct<0:string>>",
+        "stage_input": {
+          "inputBytes": 76818,
+          "inputRecords": 2000000
+        },
+        "table": "e1_variant_sorted",
+        "query": "q2_30pct",
+        "desc": "30% の行にあるキー（ref_channel）で件数"
+      },
+      {
+        "label": "e1_variant_sorted:q3_8pct",
+        "sql": "SELECT count(*) AS n FROM local_e1_variant_sorted WHERE variant_get(payload, '$.store_id', 'int') = 1234",
+        "seconds": [
+          0.359,
+          0.366,
+          0.365
+        ],
+        "median": 0.365,
+        "result_head": [
+          [
+            "70"
+          ]
+        ],
+        "result_rows": 1,
+        "scan": [
+          {
+            "node": "Scan parquet ",
+            "simple": "FileScan parquet [payload#1278] Batched: true, DataFilters: [isnotnull(payload#1278), (payload#1278.0 = 1234)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/claude/cb11-iceberg-v3-variant-shredding/spark-warehouse/ar..., PartitionFilters: [], PushedFilters: [IsNotNull(payload), EqualTo(payload.`0`,1234)], ReadSchema: struct<payload:struct<0:int>>",
+            "schema": "struct<payload:struct<0:int>>",
+            "metrics": {
+              "numFiles": 8,
+              "scanTime": 859,
+              "metadataTime": 0,
+              "filesSize": 42062415,
+              "numOutputRows": 2000000
+            }
+          }
+        ],
+        "read_schema": "struct<payload:struct<0:int>>",
+        "stage_input": {
+          "inputBytes": 76818,
+          "inputRecords": 2000000
+        },
+        "table": "e1_variant_sorted",
+        "query": "q3_8pct",
+        "desc": "8% の行にしかないキー（store_id）で絞り込み"
+      },
+      {
+        "label": "e1_variant_sorted:q4_nested",
+        "sql": "SELECT variant_get(payload, '$.device.os', 'string') AS k, count(*) AS n FROM local_e1_variant_sorted GROUP BY 1",
+        "seconds": [
+          0.545,
+          0.567,
+          0.539
+        ],
+        "median": 0.545,
+        "result_head": [
+          [
+            "None",
+            "1799882"
+          ],
+          [
+            "android",
+            "67163"
+          ],
+          [
+            "ios",
+            "66431"
+          ],
+          [
+            "web",
+            "66524"
+          ]
+        ],
+        "result_rows": 4,
+        "scan": [
+          {
+            "node": "Scan parquet ",
+            "simple": "FileScan parquet [payload#1306] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/claude/cb11-iceberg-v3-variant-shredding/spark-warehouse/ar..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<payload:struct<0:string>>",
+            "schema": "struct<payload:struct<0:string>>",
+            "metrics": {
+              "numFiles": 8,
+              "scanTime": 757,
+              "metadataTime": 0,
+              "filesSize": 42062415,
+              "numOutputRows": 2000000
+            }
+          }
+        ],
+        "read_schema": "struct<payload:struct<0:string>>",
+        "stage_input": {
+          "inputBytes": 76818,
+          "inputRecords": 2000000
+        },
+        "table": "e1_variant_sorted",
+        "query": "q4_nested",
+        "desc": "入れ子のキー（device.os）で件数"
+      },
+      {
+        "label": "e1_variant_sorted:q5_selective",
+        "sql": "SELECT count(*) AS n FROM local_e1_variant_sorted WHERE variant_get(payload, '$.product_id', 'int') BETWEEN 100 AND 109",
+        "seconds": [
+          0.297,
+          0.314,
+          0.311
+        ],
+        "median": 0.311,
+        "result_head": [
+          [
+            "982"
+          ]
+        ],
+        "result_rows": 1,
+        "scan": [
+          {
+            "node": "Scan parquet ",
+            "simple": "FileScan parquet [payload#1330] Batched: true, DataFilters: [isnotnull(payload#1330), (payload#1330.0 >= 100), (payload#1330.0 <= 109)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/claude/cb11-iceberg-v3-variant-shredding/spark-warehouse/ar..., PartitionFilters: [], PushedFilters: [IsNotNull(payload), GreaterThanOrEqual(payload.`0`,100), LessThanOrEqual(payload.`0`,109)], ReadSchema: struct<payload:struct<0:int>>",
+            "schema": "struct<payload:struct<0:int>>",
+            "metrics": {
+              "numFiles": 8,
+              "scanTime": 530,
+              "metadataTime": 0,
+              "filesSize": 42062415,
+              "numOutputRows": 2000000
+            }
+          }
+        ],
+        "read_schema": "struct<payload:struct<0:int>>",
+        "stage_input": {
+          "inputBytes": 76818,
+          "inputRecords": 2000000
+        },
+        "table": "e1_variant_sorted",
+        "query": "q5_selective",
+        "desc": "全行にあるキー（product_id）の狭い範囲で絞り込み"
+      },
+      {
+        "label": "e1_variant_sorted:q6_full",
+        "sql": "SELECT sum(length(to_json(payload))) AS n FROM local_e1_variant_sorted",
+        "seconds": [
+          8.124,
+          7.661,
+          8.141
+        ],
+        "median": 8.124,
+        "result_head": [
+          [
+            "176059255"
+          ]
+        ],
+        "result_rows": 1,
+        "scan": [
+          {
+            "node": "Scan parquet ",
+            "simple": "FileScan parquet [payload#1353] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/claude/cb11-iceberg-v3-variant-shredding/spark-warehouse/ar..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<payload:struct<0:variant>>",
+            "schema": "struct<payload:struct<0:variant>>",
+            "metrics": {
+              "numFiles": 8,
+              "scanTime": 4507,
+              "metadataTime": 0,
+              "filesSize": 42062415,
+              "numOutputRows": 2000000
+            }
+          }
+        ],
+        "read_schema": "struct<payload:struct<0:variant>>",
+        "stage_input": {
+          "inputBytes": 76818,
+          "inputRecords": 2000000
+        },
+        "table": "e1_variant_sorted",
+        "query": "q6_full",
+        "desc": "payload 全体を文字列に戻す"
+      }
+    ],
+    "result_check": {
+      "q1_common": {
+        "same_result": true,
+        "tables": [
+          "e1_string",
+          "e1_struct",
+          "e1_variant",
+          "e1_variant_shred",
+          "e1_variant_default",
+          "e1_variant_sorted"
+        ]
+      },
+      "q1s_common_subquery": {
+        "same_result": true,
+        "tables": [
+          "e1_string",
+          "e1_struct",
+          "e1_variant",
+          "e1_variant_shred",
+          "e1_variant_default",
+          "e1_variant_sorted"
+        ]
+      },
+      "q2_30pct": {
+        "same_result": true,
+        "tables": [
+          "e1_string",
+          "e1_struct",
+          "e1_variant",
+          "e1_variant_shred",
+          "e1_variant_default",
+          "e1_variant_sorted"
+        ]
+      },
+      "q3_8pct": {
+        "same_result": true,
+        "tables": [
+          "e1_string",
+          "e1_struct",
+          "e1_variant",
+          "e1_variant_shred",
+          "e1_variant_default",
+          "e1_variant_sorted"
+        ]
+      },
+      "q4_nested": {
+        "same_result": true,
+        "tables": [
+          "e1_string",
+          "e1_struct",
+          "e1_variant",
+          "e1_variant_shred",
+          "e1_variant_default",
+          "e1_variant_sorted"
+        ]
+      },
+      "q5_selective": {
+        "same_result": true,
+        "tables": [
+          "e1_string",
+          "e1_struct",
+          "e1_variant",
+          "e1_variant_shred",
+          "e1_variant_default",
+          "e1_variant_sorted"
+        ]
+      },
+      "q6_full": {
+        "same_result": false,
+        "tables": [
+          "e1_string",
+          "e1_struct",
+          "e1_variant",
+          "e1_variant_shred",
+          "e1_variant_default",
+          "e1_variant_sorted"
+        ]
+      }
+    },
+    "roundtrip": {
+      "sample_rows": 100000,
+      "identical_rows": 0,
+      "examples": [
+        {
+          "js": "{\"product_id\":17006,\"price\":169.5,\"weight_kg\":21.7,\"search_type\":\"voice\"}",
+          "v": "{\"price\":169.5,\"product_id\":17006,\"search_type\":\"voice\",\"weight_kg\":21.7}"
+        },
+        {
+          "js": "{\"product_id\":10266,\"price\":117.1,\"weight_kg\":7.9,\"referrer_product_id\":9934,\"ref_channel\":\"search\",\"dwell_ms\":203}",
+          "v": "{\"dwell_ms\":203,\"price\":117.1,\"product_id\":10266,\"ref_channel\":\"search\",\"referrer_product_id\":9934,\"weight_kg\":7.9}"
+        },
+        {
+          "js": "{\"product_id\":12688,\"price\":142.3,\"weight_kg\":31.2,\"view_source\":\"ranking\"}",
+          "v": "{\"price\":142.3,\"product_id\":12688,\"view_source\":\"ranking\",\"weight_kg\":31.2}"
+        }
+      ]
+    }
+  }
+}

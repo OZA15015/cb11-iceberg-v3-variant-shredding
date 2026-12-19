@@ -1,0 +1,21 @@
+{
+  "name": "cb11-cdk",
+  "private": true,
+  "description": "記事11の検証環境（AWS CDK L1 のみ）",
+  "scripts": {
+    "build": "tsc -p .",
+    "synth": "cdk synth",
+    "deploy": "cdk deploy",
+    "destroy": "cdk destroy"
+  },
+  "dependencies": {
+    "aws-cdk-lib": "^2.274.0",
+    "constructs": "^10.8.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.5",
+    "aws-cdk": "^2.1146.1",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

@@ -1,0 +1,969 @@
+{
+  "job": "local",
+  "at": "20261213T112649Z",
+  "args": {
+    "JOB_NAME": "local",
+    "BUCKET": "local",
+    "GLUE_DB": "local",
+    "TABLE_BUCKET_ARN": "local",
+    "S3T_NAMESPACE": "local",
+    "REGION": "local",
+    "ROWS": "200000",
+    "WIDTH_ROWS": "20000",
+    "CATALOG": "s3t",
+    "ORDER_PREFIXES": "1000,3686,3687,10000,50000,100000",
+    "WAREHOUSE": "spark-warehouse",
+    "LOCAL": "true"
+  },
+  "results": {
+    "engine": "local:spark-parquet",
+    "spark_version": "4.1.1",
+    "experiments": {
+      "r_freq": {
+        "rows": 200000,
+        "shred_prop": true,
+        "write_seconds": 5.7,
+        "files": 1,
+        "shredded_fields": [
+          "base",
+          "f010",
+          "f011",
+          "f020",
+          "f050",
+          "f100"
+        ],
+        "typed_value_types": {
+          "base": "int64",
+          "f010": "int64",
+          "f011": "int64",
+          "f020": "int64",
+          "f050": "int64",
+          "f100": "int64"
+        },
+        "payload_bytes": 112044,
+        "parquet_errors": [],
+        "properties": {
+          "spark.sql.variant.writeShredding.enabled(default)": "true",
+          "spark.sql.variant.inferShreddingSchema": "true"
+        },
+        "notes": [],
+        "schema": "message spark_schema {\n  required int64 event_id;\n  required int96 event_ts;\n  required binary event_type (STRING);\n  required group payload (VARIANT(1)) {\n    required binary metadata;\n    optional binary value;\n    optional group typed_value {\n      required group base {\n        optional binary value;\n        optional int64 typed_value;\n      }\n      required group f010 {\n        optional binary value;\n        optional int64 typed_value;\n      }\n      required group f011 {\n        optional binary value;\n        optional int64 typed_value;\n      }\n      required group f020 {\n        optional binary value;\n        optional int64 typed_value;\n      }\n      required group f050 {\n        optional binary value;\n        optional int64 typed_value;\n      }\n      required group f100 {\n        optional binary value;\n        optional int64 typed_value;\n      }\n    }\n  }\n}\n",
+        "readback": {
+          "f001": {
+            "variant_non_null": 2000,
+            "json_non_null": 2000,
+            "match": true
+          },
+          "f005": {
+            "variant_non_null": 10000,
+            "json_non_null": 10000,
+            "match": true
+          },
+          "f009": {
+            "variant_non_null": 18000,
+            "json_non_null": 18000,
+            "match": true
+          },
+          "f010": {
+            "variant_non_null": 20000,
+            "json_non_null": 20000,
+            "match": true
+          },
+          "f011": {
+            "variant_non_null": 22000,
+            "json_non_null": 22000,
+            "match": true
+          },
+          "f020": {
+            "variant_non_null": 40000,
+            "json_non_null": 40000,
+            "match": true
+          },
+          "f050": {
+            "variant_non_null": 100000,
+            "json_non_null": 100000,
+            "match": true
+          },
+          "f100": {
+            "variant_non_null": 200000,
+            "json_non_null": 200000,
+            "match": true
+          }
+        }
+      },
+      "r_default": {
+        "rows": 200000,
+        "shred_prop": null,
+        "write_seconds": 1.6,
+        "files": 1,
+        "shredded_fields": [
+          "base",
+          "f010",
+          "f011",
+          "f020",
+          "f050",
+          "f100"
+        ],
+        "typed_value_types": {
+          "base": "int64",
+          "f010": "int64",
+          "f011": "int64",
+          "f020": "int64",
+          "f050": "int64",
+          "f100": "int64"
+        },
+        "payload_bytes": 112044,
+        "parquet_errors": [],
+        "properties": {
+          "spark.sql.variant.writeShredding.enabled(default)": "true",
+          "spark.sql.variant.inferShreddingSchema": "true"
+        },
+        "notes": [],
+        "schema": "message spark_schema {\n  required int64 event_id;\n  required int96 event_ts;\n  required binary event_type (STRING);\n  required group payload (VARIANT(1)) {\n    required binary metadata;\n    optional binary value;\n    optional group typed_value {\n      required group base {\n        optional binary value;\n        optional int64 typed_value;\n      }\n      required group f010 {\n        optional binary value;\n        optional int64 typed_value;\n      }\n      required group f011 {\n        optional binary value;\n        optional int64 typed_value;\n      }\n      required group f020 {\n        optional binary value;\n        optional int64 typed_value;\n      }\n      required group f050 {\n        optional binary value;\n        optional int64 typed_value;\n      }\n      required group f100 {\n        optional binary value;\n        optional int64 typed_value;\n      }\n    }\n  }\n}\n",
+        "readback": {
+          "f001": {
+            "variant_non_null": 2000,
+            "json_non_null": 2000,
+            "match": true
+          },
+          "f005": {
+            "variant_non_null": 10000,
+            "json_non_null": 10000,
+            "match": true
+          },
+          "f009": {
+            "variant_non_null": 18000,
+            "json_non_null": 18000,
+            "match": true
+          },
+          "f010": {
+            "variant_non_null": 20000,
+            "json_non_null": 20000,
+            "match": true
+          },
+          "f011": {
+            "variant_non_null": 22000,
+            "json_non_null": 22000,
+            "match": true
+          },
+          "f020": {
+            "variant_non_null": 40000,
+            "json_non_null": 40000,
+            "match": true
+          },
+          "f050": {
+            "variant_non_null": 100000,
+            "json_non_null": 100000,
+            "match": true
+          },
+          "f100": {
+            "variant_non_null": 200000,
+            "json_non_null": 200000,
+            "match": true
+          }
+        }
+      },
+      "r_off": {
+        "rows": 200000,
+        "shred_prop": false,
+        "write_seconds": 1.1,
+        "files": 1,
+        "shredded_fields": [],
+        "typed_value_types": {},
+        "payload_bytes": 38705,
+        "parquet_errors": [],
+        "properties": {
+          "spark.sql.variant.writeShredding.enabled(default)": "true",
+          "spark.sql.variant.inferShreddingSchema": "true"
+        },
+        "notes": [],
+        "schema": "message spark_schema {\n  required int64 event_id;\n  required int96 event_ts;\n  required binary event_type (STRING);\n  required group payload (VARIANT(1)) {\n    required binary value;\n    required binary metadata;\n  }\n}\n",
+        "readback": {
+          "f001": {
+            "variant_non_null": 2000,
+            "json_non_null": 2000,
+            "match": true
+          },
+          "f005": {
+            "variant_non_null": 10000,
+            "json_non_null": 10000,
+            "match": true
+          },
+          "f009": {
+            "variant_non_null": 18000,
+            "json_non_null": 18000,
+            "match": true
+          },
+          "f010": {
+            "variant_non_null": 20000,
+            "json_non_null": 20000,
+            "match": true
+          },
+          "f011": {
+            "variant_non_null": 22000,
+            "json_non_null": 22000,
+            "match": true
+          },
+          "f020": {
+            "variant_non_null": 40000,
+            "json_non_null": 40000,
+            "match": true
+          },
+          "f050": {
+            "variant_non_null": 100000,
+            "json_non_null": 100000,
+            "match": true
+          },
+          "f100": {
+            "variant_non_null": 200000,
+            "json_non_null": 200000,
+            "match": true
+          }
+        }
+      },
+      "r_types": {
+        "rows": 200000,
+        "shred_prop": true,
+        "write_seconds": 1.8,
+        "files": 1,
+        "shredded_fields": [
+          "base",
+          "bool",
+          "int_dbl_40_60",
+          "int_dbl_60_40"
+        ],
+        "typed_value_types": {
+          "base": "int64",
+          "bool": "boolean",
+          "int_dbl_40_60": "int64 DECIMAL(18,1)",
+          "int_dbl_60_40": "int64 DECIMAL(18,1)"
+        },
+        "payload_bytes": 164406,
+        "parquet_errors": [],
+        "properties": {
+          "spark.sql.variant.writeShredding.enabled(default)": "true",
+          "spark.sql.variant.inferShreddingSchema": "true"
+        },
+        "notes": [],
+        "schema": "message spark_schema {\n  required int64 event_id;\n  required int96 event_ts;\n  required binary event_type (STRING);\n  required group payload (VARIANT(1)) {\n    required binary metadata;\n    optional binary value;\n    optional group typed_value {\n      required group base {\n        optional binary value;\n        optional int64 typed_value;\n      }\n      required group bool {\n        optional binary value;\n        optional boolean typed_value;\n      }\n      required group int_dbl_40_60 {\n        optional binary value;\n        optional int64 typed_value (DECIMAL(18,1));\n      }\n      required group int_dbl_60_40 {\n        optional binary value;\n        optional int64 typed_value (DECIMAL(18,1));\n      }\n      required group int_str_50_50 {\n        optional binary value;\n      }\n      required group int_str_70_30 {\n        optional binary value;\n      }\n    }\n  }\n}\n",
+        "readback": {
+          "int_str_70_30": {
+            "variant_non_null": 200000,
+            "json_non_null": 200000,
+            "match": true
+          },
+          "int_str_50_50": {
+            "variant_non_null": 200000,
+            "json_non_null": 200000,
+            "match": true
+          },
+          "int_dbl_60_40": {
+            "variant_non_null": 200000,
+            "json_non_null": 200000,
+            "match": true
+          },
+          "int_dbl_40_60": {
+            "variant_non_null": 200000,
+            "json_non_null": 200000,
+            "match": true
+          },
+          "bool": {
+            "variant_non_null": 200000,
+            "json_non_null": 200000,
+            "match": true
+          }
+        }
+      },
+      "r_decimal": {
+        "rows": 200000,
+        "shred_prop": true,
+        "write_seconds": 1.9,
+        "files": 1,
+        "shredded_fields": [
+          "base",
+          "dec_scale1",
+          "dec_scale_mixed",
+          "dec_trailing_zero",
+          "exp_notation"
+        ],
+        "typed_value_types": {
+          "base": "int64",
+          "dec_scale1": "int64 DECIMAL(18,1)",
+          "dec_scale_mixed": "int64 DECIMAL(18,2)",
+          "dec_trailing_zero": "int64 DECIMAL(18,1)",
+          "exp_notation": "double"
+        },
+        "payload_bytes": 139571,
+        "parquet_errors": [],
+        "properties": {
+          "spark.sql.variant.writeShredding.enabled(default)": "true",
+          "spark.sql.variant.inferShreddingSchema": "true"
+        },
+        "notes": [],
+        "schema": "message spark_schema {\n  required int64 event_id;\n  required int96 event_ts;\n  required binary event_type (STRING);\n  required group payload (VARIANT(1)) {\n    required binary metadata;\n    optional binary value;\n    optional group typed_value {\n      required group base {\n        optional binary value;\n        optional int64 typed_value;\n      }\n      required group dec_scale1 {\n        optional binary value;\n        optional int64 typed_value (DECIMAL(18,1));\n      }\n      required group dec_scale_mixed {\n        optional binary value;\n        optional int64 typed_value (DECIMAL(18,2));\n      }\n      required group dec_trailing_zero {\n        optional binary value;\n        optional int64 typed_value (DECIMAL(18,1));\n      }\n      required group exp_notation {\n        optional binary value;\n        optional double typed_value;\n      }\n    }\n  }\n}\n",
+        "readback": {
+          "dec_scale1": {
+            "variant_non_null": 200000,
+            "json_non_null": 200000,
+            "match": true
+          },
+          "dec_scale_mixed": {
+            "variant_non_null": 200000,
+            "json_non_null": 200000,
+            "match": true
+          },
+          "dec_trailing_zero": {
+            "variant_non_null": 200000,
+            "json_non_null": 200000,
+            "match": true
+          },
+          "exp_notation": {
+            "variant_non_null": 200000,
+            "json_non_null": 200000,
+            "match": true
+          }
+        }
+      },
+      "r_nested": {
+        "rows": 200000,
+        "shred_prop": true,
+        "write_seconds": 2.5,
+        "files": 1,
+        "shredded_fields": [
+          "arr",
+          "base",
+          "deep.a.b.c",
+          "device.app_ver",
+          "device.os",
+          "device_sometimes.app_ver"
+        ],
+        "typed_value_types": {
+          "arr": "int64",
+          "base": "int64",
+          "deep.a.b.c": "int64",
+          "device.app_ver": "int64",
+          "device.os": "binary STRING",
+          "device_sometimes.app_ver": "int64"
+        },
+        "payload_bytes": 145822,
+        "parquet_errors": [],
+        "properties": {
+          "spark.sql.variant.writeShredding.enabled(default)": "true",
+          "spark.sql.variant.inferShreddingSchema": "true"
+        },
+        "notes": [],
+        "schema": "message spark_schema {\n  required int64 event_id;\n  required int96 event_ts;\n  required binary event_type (STRING);\n  required group payload (VARIANT(1)) {\n    required binary metadata;\n    optional binary value;\n    optional group typed_value {\n      required group arr {\n        optional binary value;\n        optional group typed_value (LIST) {\n          repeated group list {\n            required group element {\n              optional binary value;\n              optional int64 typed_value;\n            }\n          }\n        }\n      }\n      required group base {\n        optional binary value;\n        optional int64 typed_value;\n      }\n      required group deep {\n        optional binary value;\n        optional group typed_value {\n          required group a {\n            optional binary value;\n            optional group typed_value {\n              required group b {\n                optional binary value;\n                optional group typed_value {\n                  required group c {\n                    optional binary value;\n                    optional int64 typed_value;\n                  }\n                }\n              }\n            }\n          }\n        }\n      }\n      required group device {\n        optional binary value;\n        optional group typed_value {\n          required group app_ver {\n            optional binary value;\n            optional int64 typed_value;\n          }\n          required group os {\n            optional binary value;\n            optional binary typed_value (STRING);\n          }\n        }\n      }\n      required group device_sometimes {\n        optional binary value;\n        optional group typed_value {\n          required group app_ver {\n            optional binary value;\n            optional int64 typed_value;\n          }\n        }\n      }\n    }\n  }\n}\n",
+        "readback": {
+          "device.app_ver": {
+            "variant_non_null": 200000,
+            "json_non_null": 200000,
+            "match": true
+          },
+          "device.os": {
+            "variant_non_null": 200000,
+            "json_non_null": 200000,
+            "match": true
+          },
+          "arr": {
+            "variant_non_null": 200000,
+            "json_non_null": 200000,
+            "match": true
+          },
+          "deep.a.b.c": {
+            "variant_non_null": 200000,
+            "json_non_null": 200000,
+            "match": true
+          },
+          "device_sometimes.app_ver": {
+            "variant_non_null": 60000,
+            "json_non_null": 60000,
+            "match": true
+          }
+        }
+      },
+      "r_order_p1000": {
+        "rows": 200000,
+        "shred_prop": true,
+        "write_seconds": 1.3,
+        "files": 1,
+        "shredded_fields": [
+          "base",
+          "late"
+        ],
+        "typed_value_types": {
+          "base": "int64",
+          "late": "int64"
+        },
+        "payload_bytes": 66894,
+        "parquet_errors": [],
+        "properties": {
+          "spark.sql.variant.writeShredding.enabled(default)": "true",
+          "spark.sql.variant.inferShreddingSchema": "true"
+        },
+        "notes": [],
+        "schema": "message spark_schema {\n  required int64 event_id;\n  required int96 event_ts;\n  required binary event_type (STRING);\n  required group payload (VARIANT(1)) {\n    required binary metadata;\n    optional binary value;\n    optional group typed_value {\n      required group base {\n        optional binary value;\n        optional int64 typed_value;\n      }\n      required group late {\n        optional binary value;\n        optional int64 typed_value;\n      }\n    }\n  }\n}\n",
+        "readback": {
+          "late": {
+            "variant_non_null": 199000,
+            "json_non_null": 199000,
+            "match": true
+          }
+        }
+      },
+      "r_order_p3686": {
+        "rows": 200000,
+        "shred_prop": true,
+        "write_seconds": 1.0,
+        "files": 1,
+        "shredded_fields": [
+          "base",
+          "late"
+        ],
+        "typed_value_types": {
+          "base": "int64",
+          "late": "int64"
+        },
+        "payload_bytes": 66383,
+        "parquet_errors": [],
+        "properties": {
+          "spark.sql.variant.writeShredding.enabled(default)": "true",
+          "spark.sql.variant.inferShreddingSchema": "true"
+        },
+        "notes": [],
+        "schema": "message spark_schema {\n  required int64 event_id;\n  required int96 event_ts;\n  required binary event_type (STRING);\n  required group payload (VARIANT(1)) {\n    required binary metadata;\n    optional binary value;\n    optional group typed_value {\n      required group base {\n        optional binary value;\n        optional int64 typed_value;\n      }\n      required group late {\n        optional binary value;\n        optional int64 typed_value;\n      }\n    }\n  }\n}\n",
+        "readback": {
+          "late": {
+            "variant_non_null": 196314,
+            "json_non_null": 196314,
+            "match": true
+          }
+        }
+      },
+      "r_order_p3687": {
+        "rows": 200000,
+        "shred_prop": true,
+        "write_seconds": 0.9,
+        "files": 1,
+        "shredded_fields": [
+          "base"
+        ],
+        "typed_value_types": {
+          "base": "int64"
+        },
+        "payload_bytes": 65822,
+        "parquet_errors": [],
+        "properties": {
+          "spark.sql.variant.writeShredding.enabled(default)": "true",
+          "spark.sql.variant.inferShreddingSchema": "true"
+        },
+        "notes": [],
+        "schema": "message spark_schema {\n  required int64 event_id;\n  required int96 event_ts;\n  required binary event_type (STRING);\n  required group payload (VARIANT(1)) {\n    required binary metadata;\n    optional binary value;\n    optional group typed_value {\n      required group base {\n        optional binary value;\n        optional int64 typed_value;\n      }\n    }\n  }\n}\n",
+        "readback": {
+          "late": {
+            "variant_non_null": 196313,
+            "json_non_null": 196313,
+            "match": true
+          }
+        }
+      },
+      "r_order_p10000": {
+        "rows": 200000,
+        "shred_prop": true,
+        "write_seconds": 0.9,
+        "files": 1,
+        "shredded_fields": [
+          "base"
+        ],
+        "typed_value_types": {
+          "base": "int64"
+        },
+        "payload_bytes": 65453,
+        "parquet_errors": [],
+        "properties": {
+          "spark.sql.variant.writeShredding.enabled(default)": "true",
+          "spark.sql.variant.inferShreddingSchema": "true"
+        },
+        "notes": [],
+        "schema": "message spark_schema {\n  required int64 event_id;\n  required int96 event_ts;\n  required binary event_type (STRING);\n  required group payload (VARIANT(1)) {\n    required binary metadata;\n    optional binary value;\n    optional group typed_value {\n      required group base {\n        optional binary value;\n        optional int64 typed_value;\n      }\n    }\n  }\n}\n",
+        "readback": {
+          "late": {
+            "variant_non_null": 190000,
+            "json_non_null": 190000,
+            "match": true
+          }
+        }
+      },
+      "r_order_p50000": {
+        "rows": 200000,
+        "shred_prop": true,
+        "write_seconds": 0.8,
+        "files": 1,
+        "shredded_fields": [
+          "base"
+        ],
+        "typed_value_types": {
+          "base": "int64"
+        },
+        "payload_bytes": 221203,
+        "parquet_errors": [],
+        "properties": {
+          "spark.sql.variant.writeShredding.enabled(default)": "true",
+          "spark.sql.variant.inferShreddingSchema": "true"
+        },
+        "notes": [],
+        "schema": "message spark_schema {\n  required int64 event_id;\n  required int96 event_ts;\n  required binary event_type (STRING);\n  required group payload (VARIANT(1)) {\n    required binary metadata;\n    optional binary value;\n    optional group typed_value {\n      required group base {\n        optional binary value;\n        optional int64 typed_value;\n      }\n    }\n  }\n}\n",
+        "readback": {
+          "late": {
+            "variant_non_null": 150000,
+            "json_non_null": 150000,
+            "match": true
+          }
+        }
+      },
+      "r_order_p100000": {
+        "rows": 200000,
+        "shred_prop": true,
+        "write_seconds": 0.9,
+        "files": 1,
+        "shredded_fields": [
+          "base"
+        ],
+        "typed_value_types": {
+          "base": "int64"
+        },
+        "payload_bytes": 158740,
+        "parquet_errors": [],
+        "properties": {
+          "spark.sql.variant.writeShredding.enabled(default)": "true",
+          "spark.sql.variant.inferShreddingSchema": "true"
+        },
+        "notes": [],
+        "schema": "message spark_schema {\n  required int64 event_id;\n  required int96 event_ts;\n  required binary event_type (STRING);\n  required group payload (VARIANT(1)) {\n    required binary metadata;\n    optional binary value;\n    optional group typed_value {\n      required group base {\n        optional binary value;\n        optional int64 typed_value;\n      }\n    }\n  }\n}\n",
+        "readback": {
+          "late": {
+            "variant_non_null": 100000,
+            "json_non_null": 100000,
+            "match": true
+          }
+        }
+      },
+      "r_width": {
+        "rows": 20000,
+        "shred_prop": true,
+        "write_seconds": 9.3,
+        "files": 1,
+        "shredded_fields": [
+          "k000",
+          "k001",
+          "k002",
+          "k003",
+          "k004",
+          "k005",
+          "k006",
+          "k007",
+          "k008",
+          "k009",
+          "k010",
+          "k011",
+          "k012",
+          "k013",
+          "k014",
+          "k015",
+          "k016",
+          "k017",
+          "k018",
+          "k019",
+          "k020",
+          "k021",
+          "k022",
+          "k023",
+          "k024",
+          "k025",
+          "k026",
+          "k027",
+          "k028",
+          "k029",
+          "k030",
+          "k031",
+          "k032",
+          "k033",
+          "k034",
+          "k035",
+          "k036",
+          "k037",
+          "k038",
+          "k039",
+          "k040",
+          "k041",
+          "k042",
+          "k043",
+          "k044",
+          "k045",
+          "k046",
+          "k047",
+          "k048",
+          "k049",
+          "k050",
+          "k051",
+          "k052",
+          "k053",
+          "k054",
+          "k055",
+          "k056",
+          "k057",
+          "k058",
+          "k059",
+          "k060",
+          "k061",
+          "k062",
+          "k063",
+          "k064",
+          "k065",
+          "k066",
+          "k067",
+          "k068",
+          "k069",
+          "k070",
+          "k071",
+          "k072",
+          "k073",
+          "k074",
+          "k075",
+          "k076",
+          "k077",
+          "k078",
+          "k079",
+          "k080",
+          "k081",
+          "k082",
+          "k083",
+          "k084",
+          "k085",
+          "k086",
+          "k087",
+          "k088",
+          "k089",
+          "k090",
+          "k091",
+          "k092",
+          "k093",
+          "k094",
+          "k095",
+          "k096",
+          "k097",
+          "k098",
+          "k099",
+          "k100",
+          "k101",
+          "k102",
+          "k103",
+          "k104",
+          "k105",
+          "k106",
+          "k107",
+          "k108",
+          "k109",
+          "k110",
+          "k111",
+          "k112",
+          "k113",
+          "k114",
+          "k115",
+          "k116",
+          "k117",
+          "k118",
+          "k119",
+          "k120",
+          "k121",
+          "k122",
+          "k123",
+          "k124",
+          "k125",
+          "k126",
+          "k127",
+          "k128",
+          "k129",
+          "k130",
+          "k131",
+          "k132",
+          "k133",
+          "k134",
+          "k135",
+          "k136",
+          "k137",
+          "k138",
+          "k139",
+          "k140",
+          "k141",
+          "k142",
+          "k143",
+          "k144",
+          "k145",
+          "k146",
+          "k147",
+          "k148"
+        ],
+        "typed_value_types": {
+          "k000": "int64",
+          "k001": "int64",
+          "k002": "int64",
+          "k003": "int64",
+          "k004": "int64",
+          "k005": "int64",
+          "k006": "int64",
+          "k007": "int64",
+          "k008": "int64",
+          "k009": "int64",
+          "k010": "int64",
+          "k011": "int64",
+          "k012": "int64",
+          "k013": "int64",
+          "k014": "int64",
+          "k015": "int64",
+          "k016": "int64",
+          "k017": "int64",
+          "k018": "int64",
+          "k019": "int64",
+          "k020": "int64",
+          "k021": "int64",
+          "k022": "int64",
+          "k023": "int64",
+          "k024": "int64",
+          "k025": "int64",
+          "k026": "int64",
+          "k027": "int64",
+          "k028": "int64",
+          "k029": "int64",
+          "k030": "int64",
+          "k031": "int64",
+          "k032": "int64",
+          "k033": "int64",
+          "k034": "int64",
+          "k035": "int64",
+          "k036": "int64",
+          "k037": "int64",
+          "k038": "int64",
+          "k039": "int64",
+          "k040": "int64",
+          "k041": "int64",
+          "k042": "int64",
+          "k043": "int64",
+          "k044": "int64",
+          "k045": "int64",
+          "k046": "int64",
+          "k047": "int64",
+          "k048": "int64",
+          "k049": "int64",
+          "k050": "int64",
+          "k051": "int64",
+          "k052": "int64",
+          "k053": "int64",
+          "k054": "int64",
+          "k055": "int64",
+          "k056": "int64",
+          "k057": "int64",
+          "k058": "int64",
+          "k059": "int64",
+          "k060": "int64",
+          "k061": "int64",
+          "k062": "int64",
+          "k063": "int64",
+          "k064": "int64",
+          "k065": "int64",
+          "k066": "int64",
+          "k067": "int64",
+          "k068": "int64",
+          "k069": "int64",
+          "k070": "int64",
+          "k071": "int64",
+          "k072": "int64",
+          "k073": "int64",
+          "k074": "int64",
+          "k075": "int64",
+          "k076": "int64",
+          "k077": "int64",
+          "k078": "int64",
+          "k079": "int64",
+          "k080": "int64",
+          "k081": "int64",
+          "k082": "int64",
+          "k083": "int64",
+          "k084": "int64",
+          "k085": "int64",
+          "k086": "int64",
+          "k087": "int64",
+          "k088": "int64",
+          "k089": "int64",
+          "k090": "int64",
+          "k091": "int64",
+          "k092": "int64",
+          "k093": "int64",
+          "k094": "int64",
+          "k095": "int64",
+          "k096": "int64",
+          "k097": "int64",
+          "k098": "int64",
+          "k099": "int64",
+          "k100": "int64",
+          "k101": "int64",
+          "k102": "int64",
+          "k103": "int64",
+          "k104": "int64",
+          "k105": "int64",
+          "k106": "int64",
+          "k107": "int64",
+          "k108": "int64",
+          "k109": "int64",
+          "k110": "int64",
+          "k111": "int64",
+          "k112": "int64",
+          "k113": "int64",
+          "k114": "int64",
+          "k115": "int64",
+          "k116": "int64",
+          "k117": "int64",
+          "k118": "int64",
+          "k119": "int64",
+          "k120": "int64",
+          "k121": "int64",
+          "k122": "int64",
+          "k123": "int64",
+          "k124": "int64",
+          "k125": "int64",
+          "k126": "int64",
+          "k127": "int64",
+          "k128": "int64",
+          "k129": "int64",
+          "k130": "int64",
+          "k131": "int64",
+          "k132": "int64",
+          "k133": "int64",
+          "k134": "int64",
+          "k135": "int64",
+          "k136": "int64",
+          "k137": "int64",
+          "k138": "int64",
+          "k139": "int64",
+          "k140": "int64",
+          "k141": "int64",
+          "k142": "int64",
+          "k143": "int64",
+          "k144": "int64",
+          "k145": "int64",
+          "k146": "int64",
+          "k147": "int64",
+          "k148": "int64"
+        },
+        "payload_bytes": 3326469,
+        "parquet_errors": [],
+        "properties": {
+          "spark.sql.variant.writeShredding.enabled(default)": "true",
+          "spark.sql.variant.inferShreddingSchema": "true"
+        },
+        "notes": [],
+        "readback": {
+          "k000": {
+            "variant_non_null": 20000,
+            "json_non_null": 20000,
+            "match": true
+          },
+          "k001": {
+            "variant_non_null": 20000,
+            "json_non_null": 20000,
+            "match": true
+          },
+          "k002": {
+            "variant_non_null": 20000,
+            "json_non_null": 20000,
+            "match": true
+          },
+          "k003": {
+            "variant_non_null": 20000,
+            "json_non_null": 20000,
+            "match": true
+          },
+          "k004": {
+            "variant_non_null": 20000,
+            "json_non_null": 20000,
+            "match": true
+          },
+          "k005": {
+            "variant_non_null": 20000,
+            "json_non_null": 20000,
+            "match": true
+          },
+          "k006": {
+            "variant_non_null": 20000,
+            "json_non_null": 20000,
+            "match": true
+          },
+          "k007": {
+            "variant_non_null": 20000,
+            "json_non_null": 20000,
+            "match": true
+          },
+          "k008": {
+            "variant_non_null": 20000,
+            "json_non_null": 20000,
+            "match": true
+          },
+          "k009": {
+            "variant_non_null": 20000,
+            "json_non_null": 20000,
+            "match": true
+          },
+          "k010": {
+            "variant_non_null": 20000,
+            "json_non_null": 20000,
+            "match": true
+          },
+          "k011": {
+            "variant_non_null": 20000,
+            "json_non_null": 20000,
+            "match": true
+          },
+          "k012": {
+            "variant_non_null": 20000,
+            "json_non_null": 20000,
+            "match": true
+          },
+          "k013": {
+            "variant_non_null": 20000,
+            "json_non_null": 20000,
+            "match": true
+          },
+          "k014": {
+            "variant_non_null": 20000,
+            "json_non_null": 20000,
+            "match": true
+          },
+          "k015": {
+            "variant_non_null": 20000,
+            "json_non_null": 20000,
+            "match": true
+          },
+          "k016": {
+            "variant_non_null": 20000,
+            "json_non_null": 20000,
+            "match": true
+          },
+          "k017": {
+            "variant_non_null": 20000,
+            "json_non_null": 20000,
+            "match": true
+          },
+          "k018": {
+            "variant_non_null": 20000,
+            "json_non_null": 20000,
+            "match": true
+          },
+          "k019": {
+            "variant_non_null": 20000,
+            "json_non_null": 20000,
+            "match": true
+          }
+        }
+      }
+    }
+  }
+}
