@@ -1,4 +1,10 @@
-# JSONをそのまま入れても速く読める？Iceberg v3の新しい型を試したら、意外な落とし穴があった！
+---
+title: "JSONをそのまま入れても速く読める？Iceberg v3の新しい型を試したら、意外な落とし穴があった！"
+emoji: "🧩"
+type: "tech"
+topics: ["aws", "iceberg", "glue", "parquet", "dataengineering"]
+published: true
+---
 
 ## はじめに
 
@@ -8,7 +14,7 @@
 
 そこで本記事では、**Glue 6.0 で VARIANT を書くと、何が列として切り出され、どこまで速く読めるのか**を、Parquet の中身まで開いて確かめてみました！
 
-結論から言うと、**Glue 6.0 では何も設定しなくてもシュレッディングされ、ファイルには列ができていました。ところが読み取りではその列が使われず、STRUCT の4〜10倍遅いまま**でした。同じファイルでも、Iceberg を入れていない Spark 4.1.1 なら列だけを読めたので、足りていないのは Glue の読み取り側です・・・！
+結論から言うと、**Glue 6.0 では何も設定しなくてもシュレッディングされ、ファイルには列ができていました。ところが読み取りではその列が使われず、STRUCT の4〜10倍遅いまま**でした。同じファイルでも、Iceberg を入れていない Spark 4.1.1 なら列だけを読めました。一方、Iceberg を入れた Spark 4.1.1 では Glue と同じく全体を読んだので、足りていないのは Glue ではなく、Iceberg 経由の読み取りです・・・！
 
 コードと結果は GitHub に置いています。
 
@@ -16,6 +22,10 @@
 
 :::message
 2026年12月時点の Glue 6.0（東京リージョン、S3 Tables）と、Iceberg を入れずに自分のマシンで動かした Spark 4.1.1 での結果です。
+:::
+
+:::message
+2026/12/23 追記：X でいただいたコメントをもとに、Glue 6.0 と同じ Spark 4.1.1 + Iceberg 1.11.0 でも試し、3-3 に追加しました。初版では「列を使っていないのは Glue の読み取り側」と書いていましたが、Iceberg を入れた Spark でも同じ挙動だったため、原因の書き方を直しています。
 :::
 
 ## 1. VARIANT とシュレッディングとは？
@@ -157,7 +167,46 @@ A（avg() の中で直接取り出す） : payload:struct<0:variant>  ← VARIAN
 B（サブクエリで取り出す）     : payload:struct<0:double>   ← 切り出した列だけ
 ```
 
-Spark なら、B（サブクエリで取り出す）の書き方で price の列だけを読めました。**ファイルは正しく作られていて、列を使っていないのは Glue 6.0 の読み取り側**です。
+Spark なら、B（サブクエリで取り出す）の書き方で price の列だけを読めました。**ファイルは正しく作られています**。
+
+### 3-3. Glue の設定のせい？Iceberg を入れた Spark でも試した
+
+ただ、ここまでの比べ方では、Glue は Iceberg 経由で読み、Spark 単体は Iceberg を使わずに Parquet を直接読んでいます。これだと、Glue の初期設定のせいなのか、Iceberg を通すせいなのかがわかりません。
+
+そこで、Glue 6.0 と同じバージョンの素の Spark 4.1.1 + Iceberg 1.11.0 を EC2 に立てて、同じデータ（200万行）とクエリを流しました。シュレッディングは、Glue と同じテーブルプロパティ `write.parquet.shred-variants` で切り替えています。
+
+| B（サブクエリで取り出す）で読んだ列 | Iceberg なし | Iceberg あり |
+|---|---|---|
+| 素の Spark 4.1.1 | **price の列だけ** | VARIANT 全体 |
+| Glue 6.0 | （試していない） | VARIANT 全体 |
+
+Iceberg を入れると、素の Spark でも6つのクエリすべてで `payload:variant`、つまり VARIANT を丸ごと読んでいました。Glue と同じ挙動です。ファイルには12キーの列がちゃんとできていたので、シュレッディングはされています。
+
+| クエリ（秒） | STRING | STRUCT | VARIANT | シュレッディング |
+|---|---:|---:|---:|---:|
+| 全行のキーで平均 | 2.04 | 0.40 | 1.59 | 4.45 |
+| ↑をサブクエリで | 2.05 | 0.33 | 1.60 | 4.38 |
+| 30%の行のキーで件数 | 1.77 | 0.32 | 1.34 | 4.18 |
+| 8%の行のキーで絞り込み | 1.61 | 0.19 | 1.19 | 3.97 |
+| 入れ子のキーで件数 | 1.78 | 0.28 | 1.28 | 4.12 |
+| product_id の狭い範囲 | 3.06 | 0.17 | 1.81 | 4.75 |
+
+※ 4章の Spark 単体とはマシンが違うので、秒数は比べず、同じ表の中の比率で見てください。
+
+驚いたのは、シュレッディングすると**しないときより2.6〜3.3倍遅くなった**ことです。列を使わずに丸ごと読むうえに、分けた列から元の形を毎行組み立て直しているためと考えられます。4章で見る Spark 単体の A と同じことが、B を含むどの書き方でも起きています。
+
+Glue と比べると、違いは2つありました。
+
+| | 素の Spark 4.1.1 + Iceberg 1.11.0 | Glue 6.0 |
+|---|---|---|
+| 何も設定しないとき | シュレッディングしない（0キー） | シュレッディングする |
+| シュレッディングすると | 2.6〜3.3倍遅くなる | 1.1〜1.6倍速くなる |
+
+どちらも丸ごと読むのは同じですが、Glue は組み立て直しが速いようです。AWS 側で手が入っているのかもしれません（行数も環境も違うので、言えるのは比率までです）。
+
+では、なぜ Iceberg を通すと列だけを読めないのでしょうか？Spark で VARIANT の中のキーだけを読む最適化（PushVariantIntoScan）は、もともと Spark 自身の Parquet の読み取り（DSv1）向けで、Iceberg が使う DSv2 では効きません。DSv2 でも効かせるには、Spark とデータソースの間の専用の API が要り、Spark 側で追加が進んでいます。Iceberg 1.11.0 がまだこれに対応していないことが原因だと考えています（Iceberg のコードまでは確かめていません）。
+
+つまり、**列を使っていないのは Glue の設定のせいではなく、Iceberg 経由の読み取りがまだ対応していないから**です。
 
 ## 4. Spark 単体では速くなる、ただし書き方次第
 
@@ -246,13 +295,13 @@ Parquet の列で数えると、キーごとに `value` と `typed_value` の2�
 - **ファイルが STRUCT 並みに小さくなる**：シュレッディングで 452MB → 296MB（STRUCT は281MB）
 - **読む側が対応していれば STRUCT に近い速さになる**：Spark 単体では、サブクエリで取り出す書き方にすると、STRING の5〜12倍速くなった
 
-**ただし、Glue 6.0 ではまだ活かしきれない**
+**ただし、Iceberg 経由ではまだ活かしきれない**
 
 - **Glue は何も設定しなくてもシュレッディングする**が、**読むときにその列を使わない**。速くなるのはファイルが小さくなった分（1.1〜1.6倍）だけで、STRUCT の4〜10倍遅いまま
-- **原因はファイルではなく、Glue の読み取り側**：同じファイルをSpark 単体で読むと、price の列だけを読める
+- **原因はファイルでも Glue の設定でもなく、Iceberg 経由の読み取り**：Iceberg を入れた素の Spark 4.1.1 でも VARIANT を丸ごと読み、シュレッディングすると2.6〜3.3倍遅くなった。Iceberg を入れない Spark なら、price の列だけを読める
 - **列にするキーは、ファイルの先頭の行だけで決まる**：Glue は約100行、Spark 単体は4,096行。全体では出現率が高いキーでも、列にならないことがある
 
-キーがよく変わるデータを手軽に入れたいなら、VARIANT は STRING より確実によい選択です。一方で、よく絞り込むキーが決まっているなら、今の Glue では普通の列にしておく方が速いです。
+キーがよく変わるデータを手軽に入れたいなら、VARIANT は STRING より確実によい選択です。一方で、よく絞り込むキーが決まっているなら、今の Glue（Iceberg）では普通の列にしておく方が速いです。
 
 ## 参考
 
@@ -264,3 +313,6 @@ Parquet の列で数えると、キーごとに `value` と `typed_value` の2�
 - [Support writing shredded variant in Iceberg-Spark - apache/iceberg #14297](https://github.com/apache/iceberg/pull/14297)
 - [[SPARK-53659] Infer Variant shredding schema when writing to Parquet - apache/spark #52406](https://github.com/apache/spark/pull/52406)
 - [Variant Shredding - Apache Parquet](https://parquet.apache.org/docs/file-format/types/variantshredding/)
+- [[SPARK-53880] Fix DSv2 in PushVariantIntoScan - apache/spark #52578](https://github.com/apache/spark/pull/52578)
+- [Semi-Structured Data in Apache Iceberg: Meet the Variant Type - Apache Iceberg](https://iceberg.apache.org/blog/variant-in-apache-iceberg/)
+- [Migrating AWS Glue for Spark jobs to AWS Glue version 6.0](https://docs.aws.amazon.com/glue/latest/dg/migrating-version-60.html)
