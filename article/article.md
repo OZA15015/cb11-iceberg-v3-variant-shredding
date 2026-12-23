@@ -21,9 +21,8 @@ published: true
 - [OZA15015/cb11-iceberg-v3-variant-shredding](https://github.com/OZA15015/cb11-iceberg-v3-variant-shredding)
 
 :::message
-2026年12月時点の Glue 6.0（東京リージョン、S3 Tables）と、Iceberg を入れずに自分のマシンで動かした Spark 4.1.1 での結果です。
+2026年12月時点の Glue 6.0（東京リージョン、S3 Tables）と、Spark 4.1.1（Iceberg なしを自分のマシンで、Iceberg 1.11.0 ありを EC2 で）での結果です。
 :::
-
 
 ## 1. VARIANT とシュレッディングとは？
 
