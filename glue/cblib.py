@@ -6,6 +6,8 @@
     glue_catalog : Glue Data Catalog（汎用 S3 バケットの Iceberg）
 - 手元（--LOCAL true）では Iceberg を使わず、Spark 自身の Parquet 書き込みで同じ実験を流す
   （Maven から Iceberg の jar を取れない環境でも、データ生成・計測・ファイル解析のコードを確かめるため）
+- 手元で --LOCAL_ICEBERG true を付けると、OSS の Iceberg（既定 1.11.0、Glue 6.0 と同じ）を Maven から取り、
+  ローカルディスク上の Hadoop カタログ local_ice に Iceberg テーブルを書く（Glue との違いを Iceberg の有無で切り分けるため）
 - 結果は Glue では s3://BUCKET/results/<key>/、手元では results/local/<key>/ に JSON で残す
 """
 import json
@@ -35,6 +37,13 @@ def is_local(a):
     return str(a.get("LOCAL", "false")).lower() == "true"
 
 
+def is_local_iceberg(a):
+    return is_local(a) and str(a.get("LOCAL_ICEBERG", "false")).lower() == "true"
+
+
+ICEBERG_PACKAGE = "org.apache.iceberg:iceberg-spark-runtime-4.1_2.13:1.11.0"
+
+
 def args(extra=None, defaults=None):
     """Glue のジョブ引数を読む。--LOCAL true のときは手元用に既定値で埋める"""
     raw = _parse_argv()
@@ -62,6 +71,18 @@ def spark_session(a, app_name, extra_conf=None):
     if is_local(a):
         b = SparkSession.builder.appName(app_name).master(a.get("MASTER", "local[4]"))
         b = b.config("spark.sql.warehouse.dir", os.path.abspath(a.get("WAREHOUSE", "spark-warehouse")))
+        if is_local_iceberg(a):
+            b = (
+                b.config("spark.jars.packages", a.get("ICEBERG_PACKAGE", ICEBERG_PACKAGE))
+                .config("spark.sql.extensions", "org.apache.iceberg.spark.extensions.IcebergSparkSessionExtensions")
+                .config("spark.sql.catalog.local_ice", "org.apache.iceberg.spark.SparkCatalog")
+                .config("spark.sql.catalog.local_ice.type", "hadoop")
+                .config("spark.sql.catalog.local_ice.warehouse",
+                        "file://" + os.path.abspath(a.get("ICEBERG_WAREHOUSE", "iceberg-warehouse")))
+            )
+            # Iceberg のベクトル化読み取りを切り替えて、ReadSchema が変わるかを見るため（既定は true）
+            if "ICEBERG_VECTORIZATION" in a:
+                b = b.config("spark.sql.iceberg.vectorization.enabled", a["ICEBERG_VECTORIZATION"])
     else:
         bucket, region, account = a["BUCKET"], a["REGION"], a["ACCOUNT_ID"]
         table_bucket = a["TABLE_BUCKET_ARN"].split("/")[-1]
@@ -97,7 +118,7 @@ def write_results(a, key, payload):
     body = json.dumps({"job": a.get("JOB_NAME"), "at": ts, "args": {k: v for k, v in a.items() if k not in ("ACCOUNT_ID",)},
                        "results": payload}, ensure_ascii=False, indent=2, default=str)
     if is_local(a):
-        d = os.path.join(a.get("RESULTS_DIR", "results/local"), key)
+        d = os.path.join(a.get("RESULTS_DIR", "results/local-iceberg" if is_local_iceberg(a) else "results/local"), key)
         os.makedirs(d, exist_ok=True)
         path = os.path.join(d, f"{ts}.json")
         with open(path, "w", encoding="utf-8") as f:

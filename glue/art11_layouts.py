@@ -9,6 +9,7 @@
   e1_variant_sorted  e1_variant_shred と同じだが product_id で並べて書く（ファイルの読み飛ばしを見る）
 
 手元: python glue/art11_layouts.py --LOCAL true --ROWS 300000
+手元 + OSS Iceberg: python glue/art11_layouts.py --LOCAL true --LOCAL_ICEBERG true --ROWS 2000000 --PARTITIONS 8
 """
 import time
 
@@ -24,7 +25,10 @@ local = cblib.is_local(a)
 spark = cblib.spark_session(a, "art11-layouts")
 rows, parts, repeat = int(a["ROWS"]), int(a["PARTITIONS"]), int(a["REPEAT"])
 
-if local:
+if cblib.is_local_iceberg(a):
+    spark.sql("CREATE NAMESPACE IF NOT EXISTS local_ice.cb11")
+    target = vl.IcebergTarget(spark, "local_ice", "cb11", a)
+elif local:
     target = vl.LocalParquetTarget(spark, f"{a['WAREHOUSE']}/art11")
 else:
     ns = a["S3T_NAMESPACE"] if a["CATALOG"] == "s3t" else a["GLUE_DB"]
@@ -47,6 +51,9 @@ if a["TABLES"] != "all":
 
 out = {"engine": target.kind, "rows": rows, "partitions": parts, "expected_key_ratio_pct": vl.expected_key_ratio(),
        "spark_version": spark.version, "tables": {}, "queries": []}
+if cblib.is_local_iceberg(a):
+    out["iceberg_version"] = spark._jvm.org.apache.iceberg.IcebergBuild.version()
+    out["iceberg_vectorization"] = spark.conf.get("spark.sql.iceberg.vectorization.enabled", "true(default)")
 
 for name, layout, shred, sort in PLAN:
     df = vl.to_layout(src, layout)
